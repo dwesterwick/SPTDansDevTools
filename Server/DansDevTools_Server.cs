@@ -4,7 +4,7 @@ using SPTarkov.Server.Core.DI;
 namespace DansDevTools;
 
 [Injectable(TypePriority = OnLoadOrder.PreSptModLoader + DansDevTools_Server.LOAD_ORDER_OFFSET)]
-public class DansDevTools_Server
+public class DansDevTools_Server : IOnLoad
 {
     public const int LOAD_ORDER_OFFSET = 1;
 

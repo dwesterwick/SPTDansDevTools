@@ -17,6 +17,7 @@ namespace DansDevTools
         public static ConfigEntry<bool> GodMode = null!;
         public static ConfigEntry<bool> InfiniteStamina = null!;
         public static ConfigEntry<bool> InfiniteHydrationAndEnergy = null!;
+        public static ConfigEntry<bool> DayTimeCultists = null!;
 
         protected void Awake()
         {
@@ -30,6 +31,7 @@ namespace DansDevTools
 
                 new BotsControllerSetSettingsPatch().Enable();
                 new GodModePatch().Enable();
+                new IsDayByHourPatch().Enable();
 
                 if (ConfigUtil.CurrentConfig.FreeLabyrinthAccess)
                 {
@@ -47,6 +49,7 @@ namespace DansDevTools
             GodMode = Config.Bind("Cheats", "God Mode", false, "Ignores all damage");
             InfiniteStamina = Config.Bind("Cheats", "Infinite Stamina", false, "Infinite stamina");
             InfiniteHydrationAndEnergy = Config.Bind("Cheats", "Infinite Hydration and Energy", false, "No hydration or energy loss during raids");
+            DayTimeCultists = Config.Bind("Gameplay Changes", "Daytime Cultists", false, "Allows Cultists to spawn during the day");
         }
     }
 }
