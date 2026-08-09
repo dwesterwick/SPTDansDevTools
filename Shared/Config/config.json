@@ -8,5 +8,7 @@
 	"full_length_scav_raids": false,
 	"always_have_airdrops": false,
 	"bosses_always_spawn": false,
-	"season_always_summer":  false
+	"season_always_summer": false,
+	"fast_insurance_returns": false,
+	"guaranteed_insurance_returns": false
 }

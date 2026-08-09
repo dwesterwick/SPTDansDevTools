@@ -7,6 +7,7 @@
 * Force bosses to always spawn
 * Force the first airdrop to occur at the beginning of the raid
 * Force the season to always be summer
+* Fast and guaranteed insurance returns
 
 **Client Tools:**
 * God mode

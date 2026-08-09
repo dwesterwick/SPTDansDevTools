@@ -35,6 +35,12 @@ namespace DansDevTools.Configuration
         [DataMember(Name = "season_always_summer", IsRequired = true)]
         public bool SeasonAlwaysSummer { get; set; } = false;
 
+        [DataMember(Name = "fast_insurance_returns", IsRequired = true)]
+        public bool FastInsuranceReturns { get; set; } = false;
+
+        [DataMember(Name = "guaranteed_insurance_returns", IsRequired = true)]
+        public bool GuaranteedInsuranceReturns { get; set; } = false;
+
         public ModConfig()
         {
 
