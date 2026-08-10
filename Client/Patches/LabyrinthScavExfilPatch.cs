@@ -1,10 +1,11 @@
-﻿using System;
+﻿using CommonAssets.Scripts.Game;
+using DansDevTools.Utils;
+using SPT.Reflection.Patching;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using DansDevTools.Utils;
-using SPT.Reflection.Patching;
 using UnityEngine;
 
 namespace DansDevTools.Patches
@@ -13,9 +14,9 @@ namespace DansDevTools.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(ExfiltrationControllerClass).GetMethod
+            return typeof(ExfiltrationController).GetMethod
             (
-                nameof(ExfiltrationControllerClass.ScavExfiltrationClaim),
+                nameof(ExfiltrationController.ScavExfiltrationClaim),
                 BindingFlags.Public | BindingFlags.Instance,
                 null,
                 new Type[] { typeof(Vector3), typeof(string), typeof(int) },
@@ -24,11 +25,11 @@ namespace DansDevTools.Patches
         }
 
         [PatchPrefix]
-        protected static bool PatchPrefix(ExfiltrationControllerClass __instance)
+        protected static bool PatchPrefix(ExfiltrationController __instance)
         {
             if (__instance.ScavExfiltrationPoints.Length == 0)
             {
-                Comfort.Common.Singleton<LoggingUtil>.Instance.LogInfo("No Scav exfil points found; skipping " + nameof(ExfiltrationControllerClass.ScavExfiltrationClaim));
+                Comfort.Common.Singleton<LoggingUtil>.Instance.LogInfo("No Scav exfil points found; skipping " + nameof(ExfiltrationController.ScavExfiltrationClaim));
                 return false;
             }
 

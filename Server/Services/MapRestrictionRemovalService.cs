@@ -5,31 +5,27 @@ using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Spt.Config;
-using SPTarkov.Server.Core.Servers;
-using SPTarkov.Server.Core.Services;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace DansDevTools.Services;
 
-[Injectable(TypePriority = OnLoadOrder.PostDBModLoader + DansDevTools_Server.LOAD_ORDER_OFFSET)]
+[Injectable(TypePriority = OnLoadOrder.Preload + DansDevTools_Server.LOAD_ORDER_OFFSET)]
 public class MapRestrictionRemovalService : AbstractService
 {
     private const string LABS_ID = "laboratory";
     private const string LABYRINTH_ID = "labyrinth";
 
-    private DatabaseService _databaseService;
-    private ConfigServer _configServer;
+    private LocationTable _locationTable;
     private LocationConfig _locationConfig = null!;
 
-    public MapRestrictionRemovalService(LoggingUtil logger, ConfigUtil config, DatabaseService databaseService, ConfigServer configServer) : base(logger, config)
+    public MapRestrictionRemovalService(LoggingUtil logger, ConfigUtil config, LocationTable locationTable, LocationConfig locationConfig) : base(logger, config)
     {
-        _databaseService = databaseService;
-        _configServer = configServer;
+        _locationTable = locationTable;
+        _locationConfig = locationConfig;
     }
 
     protected override void OnLoadIfModIsEnabled()
     {
-        _locationConfig = _configServer.GetConfig<LocationConfig>();
-
         if (Config.CurrentConfig.FreeLabsAccess)
         {
             RemoveLabsRestrictions();
@@ -44,7 +40,7 @@ public class MapRestrictionRemovalService : AbstractService
 
     private void RemoveLabsRestrictions()
     {
-        Location labsLocation = _databaseService.GetAndVerifyLocation(LABS_ID);
+        Location labsLocation = _locationTable.GetAndVerifyLocation(LABS_ID);
         labsLocation.Base.AccessKeys = [];
         labsLocation.Base.DisabledForScav = false;
 
@@ -53,7 +49,7 @@ public class MapRestrictionRemovalService : AbstractService
 
     private void RemoveLabyrinthRestrictions()
     {
-        Location labsLocation = _databaseService.GetAndVerifyLocation(LABYRINTH_ID);
+        Location labsLocation = _locationTable.GetAndVerifyLocation(LABYRINTH_ID);
         labsLocation.Base.Enabled = true;
         labsLocation.Base.AccessKeys = [];
         labsLocation.Base.DisabledForScav = false;

@@ -4,23 +4,26 @@ using DansDevTools.Utils;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Eft.Common;
-using SPTarkov.Server.Core.Services;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace DansDevTools.Services;
 
-[Injectable(TypePriority = OnLoadOrder.PostDBModLoader + DansDevTools_Server.LOAD_ORDER_OFFSET)]
+[Injectable(TypePriority = OnLoadOrder.Preload + DansDevTools_Server.LOAD_ORDER_OFFSET)]
 public class ModifyDatabaseService : AbstractService
 {
-    private DatabaseService _databaseService;
+    private LocationTable _locationTable;
+    private GlobalTable _globalTable;
 
     public ModifyDatabaseService
     (
         LoggingUtil logger,
         ConfigUtil config,
-        DatabaseService databaseService
+        LocationTable locationTable,
+        GlobalTable globalTable
     ) : base(logger, config)
     {
-        _databaseService = databaseService;
+        _locationTable = locationTable;
+        _globalTable = globalTable;
     }
 
     protected override void OnLoadIfModIsEnabled()
@@ -41,25 +44,25 @@ public class ModifyDatabaseService : AbstractService
 
     private void SetMinLevelForFlea(int level)
     {
-        _databaseService.GetGlobals().Configuration.RagFair.MinUserLevel = level;
+        _globalTable.Configuration.RagFair.MinUserLevel = level;
         Logger.Info($"Set min level for flea market to {level}");
     }
 
     private void ResetScavCooldownTime(int maxTime)
     {
-        int currentCooldownTime = _databaseService.GetGlobals().Configuration.SavagePlayCooldown;
+        int currentCooldownTime = _globalTable.Configuration.SavagePlayCooldown;
         if (currentCooldownTime < maxTime)
         {
             return;
         }
 
-        _databaseService.GetGlobals().Configuration.SavagePlayCooldown = maxTime;
+        _globalTable.Configuration.SavagePlayCooldown = maxTime;
         Logger.Info($"Reset Scav cooldown time to {maxTime}");
     }
 
     private void ForceAirdropsWhenRaidsStart()
     {
-        foreach (Location location in _databaseService.EnumerateLocations())
+        foreach (Location location in _locationTable.EnumerateLocations())
         {
             if ((location.Base?.AirdropParameters == null) || (location.Base.AirdropParameters.Count == 0))
             {
@@ -83,7 +86,7 @@ public class ModifyDatabaseService : AbstractService
 
     private void ForceBossesToAlwaysSpawn()
     {
-        foreach (Location location in _databaseService.EnumerateLocations())
+        foreach (Location location in _locationTable.EnumerateLocations())
         {
             if (location.Base?.BossLocationSpawn == null)
             {

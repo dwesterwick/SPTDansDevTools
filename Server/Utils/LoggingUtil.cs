@@ -1,10 +1,10 @@
-﻿using SPTarkov.DI.Annotations;
-using SPTarkov.Server.Core.Models.Utils;
+﻿using SPTarkov.Common.Logger;
+using SPTarkov.DI.Annotations;
 
 namespace DansDevTools.Utils
 {
     [Injectable(InjectionType.Singleton)]
-    public class LoggingUtil(ISptLogger<DansDevTools_Server> logger)
+    public class LoggingUtil(SptLogger<DansDevTools_Server> logger)
     {
         public void Debug(string message)
         {

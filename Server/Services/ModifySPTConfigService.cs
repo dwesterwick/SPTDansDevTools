@@ -3,26 +3,23 @@ using DansDevTools.Utils;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Spt.Config;
-using SPTarkov.Server.Core.Servers;
 
 namespace DansDevTools.Services;
 
-[Injectable(TypePriority = OnLoadOrder.PostDBModLoader + DansDevTools_Server.LOAD_ORDER_OFFSET)]
+[Injectable(TypePriority = OnLoadOrder.Preload + DansDevTools_Server.LOAD_ORDER_OFFSET)]
 public class ModifySPTConfigService : AbstractService
 {
-    private ConfigServer _configServer;
-    private LocationConfig _locationConfig = null!;
-    private WeatherConfig _weatherConfig = null!;
+    private LocationConfig _locationConfig;
+    private WeatherConfig _weatherConfig;
 
-    public ModifySPTConfigService(LoggingUtil logger, ConfigUtil config, ConfigServer configServer) : base(logger, config)
+    public ModifySPTConfigService(LoggingUtil logger, ConfigUtil config, LocationConfig locationConfig, WeatherConfig weatherConfig) : base(logger, config)
     {
-        _configServer = configServer;
+        _locationConfig = locationConfig;
+        _weatherConfig = weatherConfig;
     }
 
     protected override void OnLoadIfModIsEnabled()
     {
-        GetAllConfigs();
-
         if (Config.CurrentConfig.FullLengthScavRaids)
         {
             ForceFullLengthScavRaids();
@@ -32,12 +29,6 @@ public class ModifySPTConfigService : AbstractService
         {
             ForceSummer();
         }
-    }
-
-    private void GetAllConfigs()
-    {
-        _locationConfig = _configServer.GetConfig<LocationConfig>();
-        _weatherConfig = _configServer.GetConfig<WeatherConfig>();
     }
 
     private void ForceFullLengthScavRaids()
