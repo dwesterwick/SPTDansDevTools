@@ -84,7 +84,7 @@ public class ModifyDatabaseService : AbstractService
         Logger.Info("Forced airdrops to spawn at the start of every raid on all valid locations");
     }
 
-    private void ForceBossesToAlwaysSpawn()
+    public void ForceBossesToAlwaysSpawn()
     {
         foreach (Location location in _locationTable.EnumerateLocations())
         {
