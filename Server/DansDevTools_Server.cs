@@ -3,10 +3,12 @@ using DansDevTools.Utils;
 using DansDevTools.Utils.ModIntegrityTests;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace DansDevTools;
 
-[Injectable(TypePriority = OnLoadOrder.PreSptModLoader + DansDevTools_Server.LOAD_ORDER_OFFSET)]
+[Injectable(TypePriority = OnLoadOrder.Preload + DansDevTools_Server.LOAD_ORDER_OFFSET)]
 public class DansDevTools_Server : IOnLoad
 {
     public const int LOAD_ORDER_OFFSET = 1;
@@ -22,7 +24,7 @@ public class DansDevTools_Server : IOnLoad
         _modIntegrityTestingUtil = modIntegrityTestingUtil;
     }
 
-    public Task OnLoad()
+    public Task OnLoadAsync(CancellationToken cancellationToken)
     {
         RunModIntegrityCheck();
 

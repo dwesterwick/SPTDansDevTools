@@ -10,7 +10,7 @@ namespace DansDevTools.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(ZoneLeaveControllerClass).GetMethod(nameof(ZoneLeaveControllerClass.IsDayByHour), BindingFlags.Public | BindingFlags.Instance);
+            return typeof(BotZonesLeaveController).GetMethod(nameof(BotZonesLeaveController.IsDayByHour), BindingFlags.Public | BindingFlags.Instance);
         }
 
         [PatchPrefix]

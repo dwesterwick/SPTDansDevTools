@@ -3,18 +3,17 @@ using DansDevTools.Utils;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Spt.Config;
-using SPTarkov.Server.Core.Servers;
 
 namespace DansDevTools.Services
 {
-    [Injectable(TypePriority = OnLoadOrder.PostDBModLoader + DansDevTools_Server.LOAD_ORDER_OFFSET)]
+    [Injectable(TypePriority = OnLoadOrder.Preload + DansDevTools_Server.LOAD_ORDER_OFFSET)]
     public class ModifyInsuranceConfigService : AbstractService
     {
         private InsuranceConfig _insuranceConfig;
 
-        public ModifyInsuranceConfigService(LoggingUtil logger, ConfigUtil config, ConfigServer configServer) : base(logger, config)
+        public ModifyInsuranceConfigService(LoggingUtil logger, ConfigUtil config, InsuranceConfig insuranceConfig) : base(logger, config)
         {
-            _insuranceConfig = configServer.GetConfig<InsuranceConfig>();
+            _insuranceConfig = insuranceConfig;
         }
 
         protected override void OnLoadIfModIsEnabled()
