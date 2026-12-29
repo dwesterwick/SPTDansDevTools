@@ -55,8 +55,15 @@ namespace DansDevTools.Utils
 
         public void SaveCurrentConfig()
         {
+            SaveConfig(CurrentConfig);
+        }
+
+        public void SaveConfig(ModConfig config)
+        {
+            ArgumentNullException.ThrowIfNull(config);
+
             string configPath = Path.Combine(ConfigFileDirectory, FILENAME_CONFIG);
-            File.WriteAllText(configPath, ConfigHelpers.SerializePretty(CurrentConfig));
+            File.WriteAllText(configPath, ConfigHelpers.SerializePretty(config));
         }
 
         private T GetObject<T>(string filename)

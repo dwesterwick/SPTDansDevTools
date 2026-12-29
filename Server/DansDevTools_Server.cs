@@ -13,8 +13,6 @@ public class DansDevTools_Server : IOnLoad
 {
     public const int LOAD_ORDER_OFFSET = 1;
 
-    public static ConfigUtil Config { get; private set; } = null!;
-
     private LoggingUtil _loggingUtil;
     private ConfigUtil _configUtil;
     private ModIntegrityTestingUtil _modIntegrityTestingUtil;
@@ -24,7 +22,6 @@ public class DansDevTools_Server : IOnLoad
         _loggingUtil = loggingUtil;
         _configUtil = configUtil;
         _modIntegrityTestingUtil = modIntegrityTestingUtil;
-        Config = configUtil;
     }
 
     public Task OnLoadAsync(CancellationToken cancellationToken)
