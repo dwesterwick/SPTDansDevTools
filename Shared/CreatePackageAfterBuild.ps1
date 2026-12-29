@@ -54,7 +54,7 @@ Write-Host ('Packaging {0} v{1}...copying files...' -f $modName, $modVersion)
 $configFileAbsolute = Join-Path $PSScriptRoot 'Config\config.json'
 $serverLibraryAbsolute = Join-Path $PSScriptRoot ('..\Server\bin\Release\{0}-Server\{0}-Server.dll' -f $modName)
 
-$clientLibraryAbsolute = Join-Path $PSScriptRoot ('..\Client\bin\Release\netstandard2.1\{0}-Client.dll' -f $modName)
+$clientLibraryAbsolute = Join-Path $PSScriptRoot ('..\Client\bin\Release\net10.0\{0}-Client.dll' -f $modName)
 
 try
 {
