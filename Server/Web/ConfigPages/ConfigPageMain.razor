@@ -24,14 +24,14 @@
                     <span class="spt-row-label">Enable mod</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Enabled" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Enable mod" Disabled="@(!HasPendingChange(config => config.Enabled))" @onclick="() => Undo(config => config.Enabled, (config, value) => config.Enabled = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Enable mod" Disabled="@(!HasPendingChange(config => config.Enabled))" OnClick="() => Undo(config => config.Enabled, (config, value) => config.Enabled = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Debug logging</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Debug" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Debug logging" Disabled="@(!HasPendingChange(config => config.Debug))" @onclick="() => Undo(config => config.Debug, (config, value) => config.Debug = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Debug logging" Disabled="@(!HasPendingChange(config => config.Debug))" OnClick="() => Undo(config => config.Debug, (config, value) => config.Debug = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
@@ -39,21 +39,21 @@
                     <div class="spt-row-controls" style="width: min(100%, 340px); display: flex; align-items: center; gap: 8px;">
                         <MudSlider T="int" Color="Color.Warning" Min="0" Max="18000" Step="60" aria-label="Scav cooldown time" @bind-Value="ScavCooldownTime" />
                         <output class="spt-row-value" style="min-width: 48px; text-align: right;">@ScavCooldownTime</output>
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Scav cooldown time" Disabled="@(!HasPendingChange(config => config.ScavCooldownTime))" @onclick="() => Undo(config => config.ScavCooldownTime, (config, value) => config.ScavCooldownTime = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Scav cooldown time" Disabled="@(!HasPendingChange(config => config.ScavCooldownTime))" OnClick="() => Undo(config => config.ScavCooldownTime, (config, value) => config.ScavCooldownTime = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Free Labs access</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabsAccess" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Free Labs access" Disabled="@(!HasPendingChange(config => config.FreeLabsAccess))" @onclick="() => Undo(config => config.FreeLabsAccess, (config, value) => config.FreeLabsAccess = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Free Labs access" Disabled="@(!HasPendingChange(config => config.FreeLabsAccess))" OnClick="() => Undo(config => config.FreeLabsAccess, (config, value) => config.FreeLabsAccess = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Free Labyrinth access</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabyrinthAccess" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Free Labyrinth access" Disabled="@(!HasPendingChange(config => config.FreeLabyrinthAccess))" @onclick="() => Undo(config => config.FreeLabyrinthAccess, (config, value) => config.FreeLabyrinthAccess = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Free Labyrinth access" Disabled="@(!HasPendingChange(config => config.FreeLabyrinthAccess))" OnClick="() => Undo(config => config.FreeLabyrinthAccess, (config, value) => config.FreeLabyrinthAccess = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
@@ -61,56 +61,56 @@
                     <div class="spt-row-controls" style="width: min(100%, 340px); display: flex; align-items: center; gap: 8px;">
                         <MudSlider T="int" Color="Color.Warning" Min="0" Max="70" Step="1" aria-label="Minimum level for flea market" @bind-Value="MinLevelForFleaValue" />
                         <output class="spt-row-value" style="min-width: 48px; text-align: right;">@MinLevelForFleaValue</output>
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Minimum level for flea market" Disabled="@(!HasPendingChange(config => config.MinLevelForFlea))" @onclick="() => Undo(config => config.MinLevelForFlea, (config, value) => config.MinLevelForFlea = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Minimum level for flea market" Disabled="@(!HasPendingChange(config => config.MinLevelForFlea))" OnClick="() => Undo(config => config.MinLevelForFlea, (config, value) => config.MinLevelForFlea = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Full-length Scav raids</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FullLengthScavRaids" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Full-length Scav raids" Disabled="@(!HasPendingChange(config => config.FullLengthScavRaids))" @onclick="() => Undo(config => config.FullLengthScavRaids, (config, value) => config.FullLengthScavRaids = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Full-length Scav raids" Disabled="@(!HasPendingChange(config => config.FullLengthScavRaids))" OnClick="() => Undo(config => config.FullLengthScavRaids, (config, value) => config.FullLengthScavRaids = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Always have airdrops</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="AlwaysHaveAirdrops" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always have airdrops" Disabled="@(!HasPendingChange(config => config.AlwaysHaveAirdrops))" @onclick="() => Undo(config => config.AlwaysHaveAirdrops, (config, value) => config.AlwaysHaveAirdrops = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always have airdrops" Disabled="@(!HasPendingChange(config => config.AlwaysHaveAirdrops))" OnClick="() => Undo(config => config.AlwaysHaveAirdrops, (config, value) => config.AlwaysHaveAirdrops = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Bosses always spawn</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="BossesAlwaysSpawn" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Bosses always spawn" Disabled="@(!HasPendingChange(config => config.BossesAlwaysSpawn))" @onclick="() => Undo(config => config.BossesAlwaysSpawn, (config, value) => config.BossesAlwaysSpawn = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Bosses always spawn" Disabled="@(!HasPendingChange(config => config.BossesAlwaysSpawn))" OnClick="() => Undo(config => config.BossesAlwaysSpawn, (config, value) => config.BossesAlwaysSpawn = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Always use summer season</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="SeasonAlwaysSummer" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always use summer season" Disabled="@(!HasPendingChange(config => config.SeasonAlwaysSummer))" @onclick="() => Undo(config => config.SeasonAlwaysSummer, (config, value) => config.SeasonAlwaysSummer = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always use summer season" Disabled="@(!HasPendingChange(config => config.SeasonAlwaysSummer))" OnClick="() => Undo(config => config.SeasonAlwaysSummer, (config, value) => config.SeasonAlwaysSummer = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Fast insurance returns</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FastInsuranceReturns" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Fast insurance returns" Disabled="@(!HasPendingChange(config => config.FastInsuranceReturns))" @onclick="() => Undo(config => config.FastInsuranceReturns, (config, value) => config.FastInsuranceReturns = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Fast insurance returns" Disabled="@(!HasPendingChange(config => config.FastInsuranceReturns))" OnClick="() => Undo(config => config.FastInsuranceReturns, (config, value) => config.FastInsuranceReturns = value)" />
                     </div>
                 </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Guaranteed insurance returns</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="GuaranteedInsuranceReturns" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Guaranteed insurance returns" Disabled="@(!HasPendingChange(config => config.GuaranteedInsuranceReturns))" @onclick="() => Undo(config => config.GuaranteedInsuranceReturns, (config, value) => config.GuaranteedInsuranceReturns = value)" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Guaranteed insurance returns" Disabled="@(!HasPendingChange(config => config.GuaranteedInsuranceReturns))" OnClick="() => Undo(config => config.GuaranteedInsuranceReturns, (config, value) => config.GuaranteedInsuranceReturns = value)" />
                     </div>
                 </div>
             </div>
 
             <div class="sic-savebar" style="padding: 12px 0 0; border-top: 0; background: transparent;">
-                <button type="button" class="sic-btn sic-btn-primary" @onclick="ApplyNow">Apply Now</button>
-                <button type="button" class="sic-btn" @onclick="SaveToDisk">Save to Disk</button>
+                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" OnClick="ApplyNow">Apply Now</MudButton>
+                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" OnClick="SaveToDisk">Save to Disk</MudButton>
                 @if (_status is not null)
                 {
                     <span class="spt-muted" role="status">@_status</span>
