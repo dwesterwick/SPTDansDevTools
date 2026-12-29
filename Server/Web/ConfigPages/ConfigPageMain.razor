@@ -109,8 +109,8 @@
             </div>
 
             <div class="sic-savebar" style="padding: 12px 0 0; border-top: 0; background: transparent;">
-                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" OnClick="ApplyNow">Apply Now</MudButton>
-                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" OnClick="SaveToDisk">Save to Disk</MudButton>
+                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" Disabled="@(!HasPendingChanges)" OnClick="ApplyNow">Apply Now</MudButton>
+                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" Disabled="@(!_canSaveAppliedChanges)" OnClick="SaveToDisk">Save to Disk</MudButton>
                 @if (_status is not null)
                 {
                     <span class="spt-muted" role="status">@_status</span>
@@ -123,6 +123,21 @@
 @code {
     private DansDevTools.Configuration.ModConfig _stagedConfig = new();
     private string? _status;
+    private bool _canSaveAppliedChanges;
+
+    private bool HasPendingChanges =>
+        HasPendingChange(config => config.Enabled) ||
+        HasPendingChange(config => config.Debug) ||
+        HasPendingChange(config => config.ScavCooldownTime) ||
+        HasPendingChange(config => config.FreeLabsAccess) ||
+        HasPendingChange(config => config.FreeLabyrinthAccess) ||
+        HasPendingChange(config => config.MinLevelForFlea) ||
+        HasPendingChange(config => config.FullLengthScavRaids) ||
+        HasPendingChange(config => config.AlwaysHaveAirdrops) ||
+        HasPendingChange(config => config.BossesAlwaysSpawn) ||
+        HasPendingChange(config => config.SeasonAlwaysSummer) ||
+        HasPendingChange(config => config.FastInsuranceReturns) ||
+        HasPendingChange(config => config.GuaranteedInsuranceReturns);
 
     protected override void OnInitialized()
     {
@@ -132,73 +147,73 @@
     private bool Enabled
     {
         get => _stagedConfig.Enabled;
-        set => _stagedConfig.Enabled = value;
+        set => SetStagedValue(_stagedConfig.Enabled, value, updated => _stagedConfig.Enabled = updated);
     }
 
     private bool Debug
     {
         get => _stagedConfig.Debug;
-        set => _stagedConfig.Debug = value;
+        set => SetStagedValue(_stagedConfig.Debug, value, updated => _stagedConfig.Debug = updated);
     }
 
     private int ScavCooldownTime
     {
         get => _stagedConfig.ScavCooldownTime;
-        set => _stagedConfig.ScavCooldownTime = value;
+        set => SetStagedValue(_stagedConfig.ScavCooldownTime, value, updated => _stagedConfig.ScavCooldownTime = updated);
     }
 
     private bool FreeLabsAccess
     {
         get => _stagedConfig.FreeLabsAccess;
-        set => _stagedConfig.FreeLabsAccess = value;
+        set => SetStagedValue(_stagedConfig.FreeLabsAccess, value, updated => _stagedConfig.FreeLabsAccess = updated);
     }
 
     private bool FreeLabyrinthAccess
     {
         get => _stagedConfig.FreeLabyrinthAccess;
-        set => _stagedConfig.FreeLabyrinthAccess = value;
+        set => SetStagedValue(_stagedConfig.FreeLabyrinthAccess, value, updated => _stagedConfig.FreeLabyrinthAccess = updated);
     }
 
     private int MinLevelForFleaValue
     {
         get => _stagedConfig.MinLevelForFlea;
-        set => _stagedConfig.MinLevelForFlea = value;
+        set => SetStagedValue(_stagedConfig.MinLevelForFlea, value, updated => _stagedConfig.MinLevelForFlea = updated);
     }
 
     private bool FullLengthScavRaids
     {
         get => _stagedConfig.FullLengthScavRaids;
-        set => _stagedConfig.FullLengthScavRaids = value;
+        set => SetStagedValue(_stagedConfig.FullLengthScavRaids, value, updated => _stagedConfig.FullLengthScavRaids = updated);
     }
 
     private bool AlwaysHaveAirdrops
     {
         get => _stagedConfig.AlwaysHaveAirdrops;
-        set => _stagedConfig.AlwaysHaveAirdrops = value;
+        set => SetStagedValue(_stagedConfig.AlwaysHaveAirdrops, value, updated => _stagedConfig.AlwaysHaveAirdrops = updated);
     }
 
     private bool BossesAlwaysSpawn
     {
         get => _stagedConfig.BossesAlwaysSpawn;
-        set => _stagedConfig.BossesAlwaysSpawn = value;
+        set => SetStagedValue(_stagedConfig.BossesAlwaysSpawn, value, updated => _stagedConfig.BossesAlwaysSpawn = updated);
     }
 
     private bool SeasonAlwaysSummer
     {
         get => _stagedConfig.SeasonAlwaysSummer;
-        set => _stagedConfig.SeasonAlwaysSummer = value;
+        set => SetStagedValue(_stagedConfig.SeasonAlwaysSummer, value, updated => _stagedConfig.SeasonAlwaysSummer = updated);
     }
 
     private bool FastInsuranceReturns
     {
         get => _stagedConfig.FastInsuranceReturns;
-        set => _stagedConfig.FastInsuranceReturns = value;
+        set => SetStagedValue(_stagedConfig.FastInsuranceReturns, value, updated => _stagedConfig.FastInsuranceReturns = updated);
     }
 
     private bool GuaranteedInsuranceReturns
     {
         get => _stagedConfig.GuaranteedInsuranceReturns;
-        set => _stagedConfig.GuaranteedInsuranceReturns = value;
+        set => SetStagedValue(_stagedConfig.GuaranteedInsuranceReturns, value, updated => _stagedConfig.GuaranteedInsuranceReturns = updated);
     }
 
     private bool HasPendingChange<T>(Func<DansDevTools.Configuration.ModConfig, T> selector)
@@ -206,21 +221,45 @@
         return !EqualityComparer<T>.Default.Equals(selector(_stagedConfig), selector(ConfigUtil.CurrentConfig));
     }
 
+    private void SetStagedValue<T>(T currentValue, T newValue, Action<T> assign)
+    {
+        if (EqualityComparer<T>.Default.Equals(currentValue, newValue))
+        {
+            return;
+        }
+
+        assign(newValue);
+        _canSaveAppliedChanges = false;
+        _status = null;
+    }
+
     private void Undo<T>(Func<DansDevTools.Configuration.ModConfig, T> selector, Action<DansDevTools.Configuration.ModConfig, T> assign)
     {
-        assign(_stagedConfig, selector(ConfigUtil.CurrentConfig));
+        SetStagedValue(selector(_stagedConfig), selector(ConfigUtil.CurrentConfig), value => assign(_stagedConfig, value));
         _status = null;
     }
 
     private void ApplyNow()
     {
+        if (!HasPendingChanges)
+        {
+            return;
+        }
+
         CopySettings(_stagedConfig, ConfigUtil.CurrentConfig);
+        _canSaveAppliedChanges = true;
         _status = "Staged settings applied to the server.";
     }
 
     private void SaveToDisk()
     {
+        if (!_canSaveAppliedChanges)
+        {
+            return;
+        }
+
         ConfigUtil.SaveConfig(_stagedConfig);
+        _canSaveAppliedChanges = false;
         _status = "Staged settings saved to config.json.";
     }
 
