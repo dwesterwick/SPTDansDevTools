@@ -1,0 +1,190 @@
+﻿@page "/DansDevTools"
+@using Microsoft.AspNetCore.Authorization
+@using MudBlazor
+@layout SPTarkov.Server.Web.Layout.BaseMudBlazorLayout
+@rendermode Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer
+@attribute [AllowAnonymous]
+
+<div class="sic-page">
+    <div class="sic-main">
+        <header class="sic-header">
+            <div class="sic-header-text">
+                <h1 class="sic-h1">DansDevTools settings</h1>
+                <p class="sic-lead">
+                    Changes update the server's in-memory configuration immediately. Save writes them to config.json.
+                    Settings applied only during server startup require a restart for their effects to take effect.
+                </p>
+            </div>
+        </header>
+
+        <section class="sic-card" style="width: min(100%, 800px);">
+            <div class="spt-rows">
+                <div class="spt-row">
+                    <span class="spt-row-label">Enable mod</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Enabled" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Debug logging</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Debug" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <label class="spt-row-label" for="scav-cooldown-time">Scav cooldown time (seconds)</label>
+                    <div class="spt-row-controls" style="width: min(100%, 300px);">
+                        <MudSlider T="int" Color="Color.Warning" Min="0" Max="18000" Step="60" aria-label="Scav cooldown time" @bind-Value="ScavCooldownTime" />
+                        <output class="spt-row-value" style="min-width: 48px; text-align: right;">@ScavCooldownTime</output>
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Free Labs access</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabsAccess" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Free Labyrinth access</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabyrinthAccess" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <label class="spt-row-label" for="min-level-for-flea">Minimum level for flea market</label>
+                    <div class="spt-row-controls" style="width: min(100%, 300px);">
+                        <MudSlider T="int" Color="Color.Warning" Min="0" Max="70" Step="1" aria-label="Minimum level for flea market" @bind-Value="MinLevelForFleaValue" />
+                        <output class="spt-row-value" style="min-width: 48px; text-align: right;">@MinLevelForFleaValue</output>
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Full-length Scav raids</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FullLengthScavRaids" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Always have airdrops</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="AlwaysHaveAirdrops" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Bosses always spawn</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="BossesAlwaysSpawn" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Always use summer season</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="SeasonAlwaysSummer" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Fast insurance returns</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FastInsuranceReturns" />
+                    </div>
+                </div>
+                <div class="spt-row">
+                    <span class="spt-row-label">Guaranteed insurance returns</span>
+                    <div class="spt-row-controls">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="GuaranteedInsuranceReturns" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="sic-savebar" style="padding: 12px 0 0; border-top: 0; background: transparent;">
+                <button type="button" class="sic-btn sic-btn-primary" @onclick="SaveSettings">Save settings</button>
+                @if (_status is not null)
+                {
+                    <span class="spt-muted" role="status">@_status</span>
+                }
+            </div>
+        </section>
+    </div>
+</div>
+
+@code {
+    private DansDevTools.Configuration.ModConfig ModConfig => DansDevTools_Server.Config.CurrentConfig;
+    private string? _status;
+
+    private bool Enabled
+    {
+        get => ModConfig.Enabled;
+        set => ModConfig.Enabled = value;
+    }
+
+    private bool Debug
+    {
+        get => ModConfig.Debug;
+        set => ModConfig.Debug = value;
+    }
+
+    private int ScavCooldownTime
+    {
+        get => ModConfig.ScavCooldownTime;
+        set => ModConfig.ScavCooldownTime = value;
+    }
+
+    private bool FreeLabsAccess
+    {
+        get => ModConfig.FreeLabsAccess;
+        set => ModConfig.FreeLabsAccess = value;
+    }
+
+    private bool FreeLabyrinthAccess
+    {
+        get => ModConfig.FreeLabyrinthAccess;
+        set => ModConfig.FreeLabyrinthAccess = value;
+    }
+
+    private int MinLevelForFleaValue
+    {
+        get => ModConfig.MinLevelForFlea;
+        set => ModConfig.MinLevelForFlea = value;
+    }
+
+    private bool FullLengthScavRaids
+    {
+        get => ModConfig.FullLengthScavRaids;
+        set => ModConfig.FullLengthScavRaids = value;
+    }
+
+    private bool AlwaysHaveAirdrops
+    {
+        get => ModConfig.AlwaysHaveAirdrops;
+        set => ModConfig.AlwaysHaveAirdrops = value;
+    }
+
+    private bool BossesAlwaysSpawn
+    {
+        get => ModConfig.BossesAlwaysSpawn;
+        set => ModConfig.BossesAlwaysSpawn = value;
+    }
+
+    private bool SeasonAlwaysSummer
+    {
+        get => ModConfig.SeasonAlwaysSummer;
+        set => ModConfig.SeasonAlwaysSummer = value;
+    }
+
+    private bool FastInsuranceReturns
+    {
+        get => ModConfig.FastInsuranceReturns;
+        set => ModConfig.FastInsuranceReturns = value;
+    }
+
+    private bool GuaranteedInsuranceReturns
+    {
+        get => ModConfig.GuaranteedInsuranceReturns;
+        set => ModConfig.GuaranteedInsuranceReturns = value;
+    }
+
+    private void SaveSettings()
+    {
+        DansDevTools_Server.Config.SaveCurrentConfig();
+        _status = "Settings saved to config.json.";
+    }
+}

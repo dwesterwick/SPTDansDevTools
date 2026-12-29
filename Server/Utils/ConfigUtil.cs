@@ -53,6 +53,12 @@ namespace DansDevTools.Utils
             return _modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
         }
 
+        public void SaveCurrentConfig()
+        {
+            string configPath = Path.Combine(ConfigFileDirectory, FILENAME_CONFIG);
+            File.WriteAllText(configPath, ConfigHelpers.SerializePretty(CurrentConfig));
+        }
+
         private T GetObject<T>(string filename)
         {
             string fileText = File.ReadAllText(Path.Combine(ConfigFileDirectory, filename));

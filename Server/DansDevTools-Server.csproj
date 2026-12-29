@@ -32,6 +32,10 @@
     <PackageReference Include="SPTushonka.Server.Web" Version="5.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+
   <Import Project="..\Shared\DansDevTools-Shared.projitems" Label="Shared" />
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
