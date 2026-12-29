@@ -11,6 +11,11 @@ namespace DansDevTools.Components
     {
         private Player mainPlayer = null!;
 
+        public CheatsComponent(IntPtr pointer) : base(pointer)
+        {
+
+        }
+
         protected void Update()
         {
             if (mainPlayer == null)

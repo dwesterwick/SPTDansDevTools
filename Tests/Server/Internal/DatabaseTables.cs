@@ -1,11 +1,12 @@
-﻿using SPTarkov.Server.Core.Models.Spt.Tables;
+﻿using Microsoft.Extensions.DependencyInjection;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace DansDevTools.Server.Internal;
 
-// Copied from https://github.com/sp-tarkov/server-csharp/blob/main/SPTarkov.Server/Helpers/DatabaseTables.cs
+// Copied from https://github.com/SP-Tushonka/server-csharp/blob/5.0x-dev/SPTushonka.Server/Helpers/DatabaseTables.cs
 
 public sealed record DatabaseTables
 {
@@ -25,7 +26,27 @@ public sealed record DatabaseTables
 
     public required GlobalTable Globals { get; init; }
 
+    public required SeasonTable Season { get; init; }
+
+    public required ShopTable Shop { get; init; }
+
     public required ServerTable Server { get; init; }
 
     public required SettingsTable Settings { get; init; }
+
+    public void AddToServices(IServiceCollection services)
+    {
+        services.AddSingleton(Bots);
+        services.AddSingleton(Hideout);
+        services.AddSingleton(Locales);
+        services.AddSingleton(Locations);
+        services.AddSingleton(Match);
+        services.AddSingleton(Templates);
+        services.AddSingleton(Traders);
+        services.AddSingleton(Globals);
+        services.AddSingleton(Season);
+        services.AddSingleton(Shop);
+        services.AddSingleton(Server);
+        services.AddSingleton(Settings);
+    }
 }

@@ -50,7 +50,7 @@ namespace DansDevTools.Server
                     continue;
                 }
 
-                foreach (BossLocationSpawn bossSpawn in location.Base.BossLocationSpawn)
+                foreach (SPTarkov.Server.Core.Models.Eft.Common.BossLocationSpawn bossSpawn in location.Base.BossLocationSpawn)
                 {
                     Assert.AreEqual(bossSpawn.BossChance, 100);
                 }

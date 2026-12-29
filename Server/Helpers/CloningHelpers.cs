@@ -13,18 +13,5 @@ namespace DansDevTools.Helpers
             }
             return clone;
         }
-
-        public static ScavRaidTimeLocationSettings Clone(this ScavRaidTimeLocationSettings original)
-        {
-            ScavRaidTimeLocationSettings clone = new ScavRaidTimeLocationSettings();
-            clone.ReducedChancePercent = original.ReducedChancePercent;
-            clone.AdjustWaves = original.AdjustWaves;
-            clone.MinDynamicLootPercent = original.MinDynamicLootPercent;
-            clone.MinStaticLootPercent = original.MinStaticLootPercent;
-            clone.ReduceLootByPercent = original.ReduceLootByPercent;
-            clone.ReductionPercentWeights = original.ReductionPercentWeights.Clone();
-
-            return clone;
-        }
     }
 }

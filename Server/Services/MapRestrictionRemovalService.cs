@@ -34,7 +34,6 @@ public class MapRestrictionRemovalService : AbstractService
         if (Config.CurrentConfig.FreeLabyrinthAccess)
         {
             RemoveLabyrinthRestrictions();
-            AddLabyrinthToRaidTimeAdjustments();
         }
     }
 
@@ -55,19 +54,5 @@ public class MapRestrictionRemovalService : AbstractService
         labsLocation.Base.DisabledForScav = false;
 
         Logger.Info($"Removed restrictions for {LABYRINTH_ID}");
-    }
-
-    private void AddLabyrinthToRaidTimeAdjustments()
-    {
-        ScavRaidTimeLocationSettings? labsSettings = _locationConfig.ScavRaidTimeSettings.Maps[LABS_ID];
-        if (labsSettings == null)
-        {
-            throw new InvalidOperationException($"Could not retrieve scav raid-time adjustment settings for {LABS_ID}");
-        }
-
-        ScavRaidTimeLocationSettings labyrinthSettings = labsSettings.Clone();
-        _locationConfig.ScavRaidTimeSettings.Maps.Add(LABYRINTH_ID, labyrinthSettings);
-
-        Logger.Info($"Added Scav raid-time adjustment settings for {LABYRINTH_ID}");
     }
 }

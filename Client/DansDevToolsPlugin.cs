@@ -1,8 +1,9 @@
 ﻿using BepInEx;
 using BepInEx.Configuration;
+using BepInEx.Unity.IL2CPP;
 using Comfort.Common;
-using DansDevTools.Utils;
 using DansDevTools.Patches;
+using DansDevTools.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,18 +13,18 @@ using System.Threading.Tasks;
 namespace DansDevTools
 {
     [BepInPlugin(ModInfo.GUID, ModInfo.MODNAME, ModInfo.MOD_VERSION)]
-    internal class DansDevToolsPlugin : BaseUnityPlugin
+    internal class DansDevToolsPlugin : BasePlugin
     {
         public static ConfigEntry<bool> GodMode = null!;
         public static ConfigEntry<bool> InfiniteStamina = null!;
         public static ConfigEntry<bool> InfiniteHydrationAndEnergy = null!;
         public static ConfigEntry<bool> DayTimeCultists = null!;
 
-        protected void Awake()
+        public override void Load()
         {
-            Logger.LogInfo("Loading DansDevTools...");
+            Log.LogInfo("Loading DansDevTools...");
 
-            Singleton<LoggingUtil>.Create(new LoggingUtil(Logger));
+            Singleton<LoggingUtil>.Create(new LoggingUtil(Log));
 
             if (ConfigUtil.CurrentConfig.Enabled)
             {

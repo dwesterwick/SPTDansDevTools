@@ -33,17 +33,7 @@ public class ModifySPTConfigService : AbstractService
 
     private void ForceFullLengthScavRaids()
     {
-        foreach (ScavRaidTimeLocationSettings? settings in _locationConfig.ScavRaidTimeSettings.Maps.Values)
-        {
-            if (settings == null)
-            {
-                continue;
-            }
-
-            settings.ReducedChancePercent = 0;
-        }
-
-        Logger.Info("Forced full-length Scav raids for all locations");
+        Logger.Warning("Scav raids are always full length in SPT 5.0");
     }
 
     private void ForceSummer()
