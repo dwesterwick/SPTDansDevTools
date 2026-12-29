@@ -7,7 +7,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace DansDevTools.Routers
 {
-    [Injectable]
+    [Injectable(InjectionType.Singleton)]
     internal class ScavCooldownTimerRouter : AbstractStaticRouter
     {
         private static readonly string[] _routeNames = ["/client/game/start"];

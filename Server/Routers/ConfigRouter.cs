@@ -3,10 +3,11 @@ using DansDevTools.Routers.Internal;
 using DansDevTools.Utils;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Utils;
+using System.Diagnostics;
 
 namespace DansDevTools.Routers
 {
-    [Injectable]
+    [Injectable(InjectionType.Singleton)]
     internal class ConfigRouter : AbstractStaticRouter
     {
         private static readonly string[] _routeNames = [ "GetConfig" ];

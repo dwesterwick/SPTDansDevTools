@@ -19,7 +19,6 @@ namespace DansDevTools.Routers.Internal
         {
             if (_allRegisteredRoutes.ContainsKey(routeName))
             {
-                return;
                 throw new InvalidOperationException($"Route \"{routeName}\" is already registered");
             }
 
