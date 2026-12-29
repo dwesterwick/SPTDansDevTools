@@ -13,7 +13,7 @@ namespace DansDevTools.Routers
 
         public ConfigRouter(LoggingUtil logger, ConfigUtil config, JsonUtil jsonUtil) : base(_routeNames, logger, config, jsonUtil)
         {
-
+            
         }
 
         public override bool ShouldCreateRoutes() => true;

@@ -14,14 +14,20 @@ namespace DansDevTools.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(ExfiltrationController).GetMethod
+            MethodInfo? targetMethod = typeof(ExfiltrationController).GetMethod
             (
                 nameof(ExfiltrationController.ScavExfiltrationClaim),
                 BindingFlags.Public | BindingFlags.Instance,
                 null,
-                new Type[] { typeof(Vector3), typeof(string), typeof(int) },
+                [typeof(Vector3), typeof(string), typeof(int)],
                 null
             );
+            if (targetMethod == null)
+            {
+                throw new MissingMethodException("Cannot find target method");
+            }
+
+            return targetMethod;
         }
 
         [PatchPrefix]

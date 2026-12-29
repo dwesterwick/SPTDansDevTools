@@ -1,9 +1,10 @@
 ﻿using DansDevTools.Helpers;
-using Newtonsoft.Json;
 using SPTushonka.Common.Http;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Runtime.Serialization.Json;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -29,8 +30,16 @@ namespace DansDevTools.Utils
         {
             string routeName = SharedRouterHelpers.GetRoutePath("GetConfig");
 
+            Configuration.ModConfig? configResponse = null;
             string json = RequestHandler.GetJson(routeName);
-            Configuration.ModConfig? configResponse = JsonConvert.DeserializeObject<Configuration.ModConfig>(json);
+            
+            DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(Configuration.ModConfig));
+
+            using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(json)))
+            {
+                configResponse = serializer.ReadObject(stream) as Configuration.ModConfig;
+            }
+
             if (configResponse == null)
             {
                 throw new InvalidOperationException("Could not deserialize config file");

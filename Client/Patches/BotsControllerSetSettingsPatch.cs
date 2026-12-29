@@ -12,7 +12,13 @@ namespace DansDevTools.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(BotsController).GetMethod(nameof(BotsController.SetSettings), BindingFlags.Public | BindingFlags.Instance);
+            MethodInfo? targetMethod = typeof(BotsController).GetMethod(nameof(BotsController.SetSettings), BindingFlags.Public | BindingFlags.Instance);
+            if (targetMethod == null)
+            {
+                throw new MissingMethodException("Cannot find target method");
+            }
+
+            return targetMethod;
         }
 
         [PatchPostfix]

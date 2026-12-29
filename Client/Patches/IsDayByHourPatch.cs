@@ -10,7 +10,13 @@ namespace DansDevTools.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(BotZonesLeaveController).GetMethod(nameof(BotZonesLeaveController.IsDayByHour), BindingFlags.Public | BindingFlags.Instance);
+            MethodInfo? targetMethod = typeof(BotZonesLeaveController).GetMethod(nameof(BotZonesLeaveController.IsDayByHour), BindingFlags.Public | BindingFlags.Instance);
+            if (targetMethod == null)
+            {
+                throw new MissingMethodException("Cannot find target method");
+            }
+
+            return targetMethod;
         }
 
         [PatchPrefix]
