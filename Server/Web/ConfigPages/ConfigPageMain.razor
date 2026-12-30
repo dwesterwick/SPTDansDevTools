@@ -22,27 +22,27 @@
         <section class="sic-card config-card" style="width: min(100%, 800px); max-width: 800px;">
             <h2 class="config-section-title">Configurable at All Times</h2>
             <div class="spt-rows">
-                <ConfigSettingRow Label="Debug logging" Pending="@HasPendingChange(config => config.Debug)" OnUndo="@(() => Undo(config => config.Debug, (config, value) => config.Debug = value))">
+                <ConfigSettingRow Label="Debug logging" Pending="@HasPendingChange(config => config.Debug)" OnUndo="@(() => Undo(config => config.Debug))">
                     <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Debug" />
                 </ConfigSettingRow>
-                <ConfigSettingRow Label="Scav cooldown time (seconds)" Pending="@HasPendingChange(config => config.ScavCooldownTime)" WideControls="true" OnUndo="@(() => Undo(config => config.ScavCooldownTime, (config, value) => config.ScavCooldownTime = value))">
+                <ConfigSettingRow Label="Scav cooldown time (seconds)" Pending="@HasPendingChange(config => config.ScavCooldownTime)" WideControls="true" OnUndo="@(() => Undo(config => config.ScavCooldownTime))">
                     <MudSlider T="int" Color="Color.Warning" Min="0" Max="18000" Step="60" aria-label="Scav cooldown time" @bind-Value="ScavCooldownTime" />
                     <output class="config-setting-value">@ScavCooldownTime</output>
                 </ConfigSettingRow>
-                <ConfigSettingRow Label="Free Labs access" Pending="@HasPendingChange(config => config.FreeLabsAccess)" OnUndo="@(() => Undo(config => config.FreeLabsAccess, (config, value) => config.FreeLabsAccess = value))">
+                <ConfigSettingRow Label="Free Labs access" Pending="@HasPendingChange(config => config.FreeLabsAccess)" OnUndo="@(() => Undo(config => config.FreeLabsAccess))">
                     <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabsAccess" />
                 </ConfigSettingRow>
-                <ConfigSettingRow Label="Free Labyrinth access" Pending="@HasPendingChange(config => config.FreeLabyrinthAccess)" OnUndo="@(() => Undo(config => config.FreeLabyrinthAccess, (config, value) => config.FreeLabyrinthAccess = value))">
+                <ConfigSettingRow Label="Free Labyrinth access" Pending="@HasPendingChange(config => config.FreeLabyrinthAccess)" OnUndo="@(() => Undo(config => config.FreeLabyrinthAccess))">
                     <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabyrinthAccess" />
                 </ConfigSettingRow>
-                <ConfigSettingRow Label="Minimum level for flea market" Pending="@HasPendingChange(config => config.MinLevelForFlea)" WideControls="true" OnUndo="@(() => Undo(config => config.MinLevelForFlea, (config, value) => config.MinLevelForFlea = value))">
+                <ConfigSettingRow Label="Minimum level for flea market" Pending="@HasPendingChange(config => config.MinLevelForFlea)" WideControls="true" OnUndo="@(() => Undo(config => config.MinLevelForFlea))">
                     <MudSlider T="int" Color="Color.Warning" Min="0" Max="70" Step="1" aria-label="Minimum level for flea market" @bind-Value="MinLevelForFleaValue" />
                     <output class="config-setting-value">@MinLevelForFleaValue</output>
                 </ConfigSettingRow>
-                <ConfigSettingRow Label="Fast insurance returns" Pending="@HasPendingChange(config => config.FastInsuranceReturns)" OnUndo="@(() => Undo(config => config.FastInsuranceReturns, (config, value) => config.FastInsuranceReturns = value))">
+                <ConfigSettingRow Label="Fast insurance returns" Pending="@HasPendingChange(config => config.FastInsuranceReturns)" OnUndo="@(() => Undo(config => config.FastInsuranceReturns))">
                     <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FastInsuranceReturns" />
                 </ConfigSettingRow>
-                <ConfigSettingRow Label="Guaranteed insurance returns" Pending="@HasPendingChange(config => config.GuaranteedInsuranceReturns)" OnUndo="@(() => Undo(config => config.GuaranteedInsuranceReturns, (config, value) => config.GuaranteedInsuranceReturns = value))">
+                <ConfigSettingRow Label="Guaranteed insurance returns" Pending="@HasPendingChange(config => config.GuaranteedInsuranceReturns)" OnUndo="@(() => Undo(config => config.GuaranteedInsuranceReturns))">
                     <MudSwitch T="bool" Color="Color.Warning" @bind-Value="GuaranteedInsuranceReturns" />
                 </ConfigSettingRow>
             </div>
@@ -50,19 +50,19 @@
             <h2 class="config-section-title config-section-title-spaced" style="padding-top: 16px; margin-top: 8px;">Not Configurable In-Raid</h2>
             <fieldset class="config-disabled-group" disabled="@IsInRaid">
                 <div class="spt-rows">
-                    <ConfigSettingRow Label="Enable mod" Pending="@HasPendingChange(config => config.Enabled)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.Enabled, (config, value) => config.Enabled = value))">
+                    <ConfigSettingRow Label="Enable mod" Pending="@HasPendingChange(config => config.Enabled)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.Enabled))">
                         <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="Enabled" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Full-length Scav raids" Pending="@HasPendingChange(config => config.FullLengthScavRaids)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.FullLengthScavRaids, (config, value) => config.FullLengthScavRaids = value))">
+                    <ConfigSettingRow Label="Full-length Scav raids" Pending="@HasPendingChange(config => config.FullLengthScavRaids)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.FullLengthScavRaids))">
                         <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="FullLengthScavRaids" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Always have airdrops" Pending="@HasPendingChange(config => config.AlwaysHaveAirdrops)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.AlwaysHaveAirdrops, (config, value) => config.AlwaysHaveAirdrops = value))">
+                    <ConfigSettingRow Label="Always have airdrops" Pending="@HasPendingChange(config => config.AlwaysHaveAirdrops)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.AlwaysHaveAirdrops))">
                         <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="AlwaysHaveAirdrops" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Bosses always spawn" Pending="@HasPendingChange(config => config.BossesAlwaysSpawn)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.BossesAlwaysSpawn, (config, value) => config.BossesAlwaysSpawn = value))">
+                    <ConfigSettingRow Label="Bosses always spawn" Pending="@HasPendingChange(config => config.BossesAlwaysSpawn)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.BossesAlwaysSpawn))">
                         <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="BossesAlwaysSpawn" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Always use summer season" Pending="@HasPendingChange(config => config.SeasonAlwaysSummer)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.SeasonAlwaysSummer, (config, value) => config.SeasonAlwaysSummer = value))">
+                    <ConfigSettingRow Label="Always use summer season" Pending="@HasPendingChange(config => config.SeasonAlwaysSummer)" Disabled="@IsInRaid" OnUndo="@(() => Undo(config => config.SeasonAlwaysSummer))">
                         <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="SeasonAlwaysSummer" />
                     </ConfigSettingRow>
                 </div>
@@ -84,121 +84,109 @@
 @code {
     private bool IsInRaid => !RaidStateRouter.IsInRaid;
 
-    private DansDevTools.Configuration.ModConfig _stagedConfig = new();
+    private DansDevTools.Utils.ConfigChangeTracker<DansDevTools.Configuration.ModConfig> _configChanges = null!;
     private string? _status;
     private bool _canSaveAppliedChanges;
 
-    private bool HasPendingChanges =>
-        HasPendingChange(config => config.Enabled) ||
-        HasPendingChange(config => config.Debug) ||
-        HasPendingChange(config => config.ScavCooldownTime) ||
-        HasPendingChange(config => config.FreeLabsAccess) ||
-        HasPendingChange(config => config.FreeLabyrinthAccess) ||
-        HasPendingChange(config => config.MinLevelForFlea) ||
-        HasPendingChange(config => config.FullLengthScavRaids) ||
-        HasPendingChange(config => config.AlwaysHaveAirdrops) ||
-        HasPendingChange(config => config.BossesAlwaysSpawn) ||
-        HasPendingChange(config => config.SeasonAlwaysSummer) ||
-        HasPendingChange(config => config.FastInsuranceReturns) ||
-        HasPendingChange(config => config.GuaranteedInsuranceReturns);
+    private bool HasPendingChanges => _configChanges.HasChanges;
 
     protected override void OnInitialized()
     {
-        _stagedConfig = CloneConfig(ConfigUtil.CurrentConfig);
+        _configChanges = new(ConfigUtil.CurrentConfig);
     }
 
     private bool Enabled
     {
-        get => _stagedConfig.Enabled;
-        set => SetStagedValue(_stagedConfig.Enabled, value, updated => _stagedConfig.Enabled = updated);
+        get => _configChanges.Staged.Enabled;
+        set => SetStagedValue(config => config.Enabled, value);
     }
 
     private bool Debug
     {
-        get => _stagedConfig.Debug;
-        set => SetStagedValue(_stagedConfig.Debug, value, updated => _stagedConfig.Debug = updated);
+        get => _configChanges.Staged.Debug;
+        set => SetStagedValue(config => config.Debug, value);
     }
 
     private int ScavCooldownTime
     {
-        get => _stagedConfig.ScavCooldownTime;
-        set => SetStagedValue(_stagedConfig.ScavCooldownTime, value, updated => _stagedConfig.ScavCooldownTime = updated);
+        get => _configChanges.Staged.ScavCooldownTime;
+        set => SetStagedValue(config => config.ScavCooldownTime, value);
     }
 
     private bool FreeLabsAccess
     {
-        get => _stagedConfig.FreeLabsAccess;
-        set => SetStagedValue(_stagedConfig.FreeLabsAccess, value, updated => _stagedConfig.FreeLabsAccess = updated);
+        get => _configChanges.Staged.FreeLabsAccess;
+        set => SetStagedValue(config => config.FreeLabsAccess, value);
     }
 
     private bool FreeLabyrinthAccess
     {
-        get => _stagedConfig.FreeLabyrinthAccess;
-        set => SetStagedValue(_stagedConfig.FreeLabyrinthAccess, value, updated => _stagedConfig.FreeLabyrinthAccess = updated);
+        get => _configChanges.Staged.FreeLabyrinthAccess;
+        set => SetStagedValue(config => config.FreeLabyrinthAccess, value);
     }
 
     private int MinLevelForFleaValue
     {
-        get => _stagedConfig.MinLevelForFlea;
-        set => SetStagedValue(_stagedConfig.MinLevelForFlea, value, updated => _stagedConfig.MinLevelForFlea = updated);
+        get => _configChanges.Staged.MinLevelForFlea;
+        set => SetStagedValue(config => config.MinLevelForFlea, value);
     }
 
     private bool FullLengthScavRaids
     {
-        get => _stagedConfig.FullLengthScavRaids;
-        set => SetStagedValue(_stagedConfig.FullLengthScavRaids, value, updated => _stagedConfig.FullLengthScavRaids = updated);
+        get => _configChanges.Staged.FullLengthScavRaids;
+        set => SetStagedValue(config => config.FullLengthScavRaids, value);
     }
 
     private bool AlwaysHaveAirdrops
     {
-        get => _stagedConfig.AlwaysHaveAirdrops;
-        set => SetStagedValue(_stagedConfig.AlwaysHaveAirdrops, value, updated => _stagedConfig.AlwaysHaveAirdrops = updated);
+        get => _configChanges.Staged.AlwaysHaveAirdrops;
+        set => SetStagedValue(config => config.AlwaysHaveAirdrops, value);
     }
 
     private bool BossesAlwaysSpawn
     {
-        get => _stagedConfig.BossesAlwaysSpawn;
-        set => SetStagedValue(_stagedConfig.BossesAlwaysSpawn, value, updated => _stagedConfig.BossesAlwaysSpawn = updated);
+        get => _configChanges.Staged.BossesAlwaysSpawn;
+        set => SetStagedValue(config => config.BossesAlwaysSpawn, value);
     }
 
     private bool SeasonAlwaysSummer
     {
-        get => _stagedConfig.SeasonAlwaysSummer;
-        set => SetStagedValue(_stagedConfig.SeasonAlwaysSummer, value, updated => _stagedConfig.SeasonAlwaysSummer = updated);
+        get => _configChanges.Staged.SeasonAlwaysSummer;
+        set => SetStagedValue(config => config.SeasonAlwaysSummer, value);
     }
 
     private bool FastInsuranceReturns
     {
-        get => _stagedConfig.FastInsuranceReturns;
-        set => SetStagedValue(_stagedConfig.FastInsuranceReturns, value, updated => _stagedConfig.FastInsuranceReturns = updated);
+        get => _configChanges.Staged.FastInsuranceReturns;
+        set => SetStagedValue(config => config.FastInsuranceReturns, value);
     }
 
     private bool GuaranteedInsuranceReturns
     {
-        get => _stagedConfig.GuaranteedInsuranceReturns;
-        set => SetStagedValue(_stagedConfig.GuaranteedInsuranceReturns, value, updated => _stagedConfig.GuaranteedInsuranceReturns = updated);
+        get => _configChanges.Staged.GuaranteedInsuranceReturns;
+        set => SetStagedValue(config => config.GuaranteedInsuranceReturns, value);
     }
 
-    private bool HasPendingChange<T>(Func<DansDevTools.Configuration.ModConfig, T> selector)
+    private bool HasPendingChange<T>(System.Linq.Expressions.Expression<Func<DansDevTools.Configuration.ModConfig, T>> selector)
     {
-        return !EqualityComparer<T>.Default.Equals(selector(_stagedConfig), selector(ConfigUtil.CurrentConfig));
+        return _configChanges.HasPendingChange(selector);
     }
 
-    private void SetStagedValue<T>(T currentValue, T newValue, Action<T> assign)
+    private void SetStagedValue<T>(System.Linq.Expressions.Expression<Func<DansDevTools.Configuration.ModConfig, T>> selector, T value)
     {
-        if (EqualityComparer<T>.Default.Equals(currentValue, newValue))
+        if (!_configChanges.SetStagedValue(selector, value))
         {
             return;
         }
 
-        assign(newValue);
         _canSaveAppliedChanges = false;
         _status = null;
     }
 
-    private void Undo<T>(Func<DansDevTools.Configuration.ModConfig, T> selector, Action<DansDevTools.Configuration.ModConfig, T> assign)
+    private void Undo<T>(System.Linq.Expressions.Expression<Func<DansDevTools.Configuration.ModConfig, T>> selector)
     {
-        SetStagedValue(selector(_stagedConfig), selector(ConfigUtil.CurrentConfig), value => assign(_stagedConfig, value));
+        _configChanges.Undo(selector);
+        _canSaveAppliedChanges = false;
         _status = null;
     }
 
@@ -209,7 +197,7 @@
             return;
         }
 
-        _stagedConfig = CloneConfig(ConfigUtil.CurrentConfig);
+        _configChanges.UndoAll();
         _canSaveAppliedChanges = false;
         _status = "All staged changes were undone.";
     }
@@ -221,7 +209,7 @@
             return;
         }
 
-        CopySettings(_stagedConfig, ConfigUtil.CurrentConfig);
+        _configChanges.Apply();
         _canSaveAppliedChanges = true;
         _status = "Staged settings applied to the server.";
     }
@@ -233,31 +221,8 @@
             return;
         }
 
-        ConfigUtil.SaveConfig(_stagedConfig);
+        ConfigUtil.SaveConfig(_configChanges.Staged);
         _canSaveAppliedChanges = false;
         _status = "Staged settings saved to config.json.";
-    }
-
-    private static DansDevTools.Configuration.ModConfig CloneConfig(DansDevTools.Configuration.ModConfig source)
-    {
-        var clone = new DansDevTools.Configuration.ModConfig();
-        CopySettings(source, clone);
-        return clone;
-    }
-
-    private static void CopySettings(DansDevTools.Configuration.ModConfig source, DansDevTools.Configuration.ModConfig destination)
-    {
-        destination.Enabled = source.Enabled;
-        destination.Debug = source.Debug;
-        destination.ScavCooldownTime = source.ScavCooldownTime;
-        destination.FreeLabsAccess = source.FreeLabsAccess;
-        destination.FreeLabyrinthAccess = source.FreeLabyrinthAccess;
-        destination.MinLevelForFlea = source.MinLevelForFlea;
-        destination.FullLengthScavRaids = source.FullLengthScavRaids;
-        destination.AlwaysHaveAirdrops = source.AlwaysHaveAirdrops;
-        destination.BossesAlwaysSpawn = source.BossesAlwaysSpawn;
-        destination.SeasonAlwaysSummer = source.SeasonAlwaysSummer;
-        destination.FastInsuranceReturns = source.FastInsuranceReturns;
-        destination.GuaranteedInsuranceReturns = source.GuaranteedInsuranceReturns;
     }
 }
