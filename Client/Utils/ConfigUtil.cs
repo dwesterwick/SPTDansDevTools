@@ -1,4 +1,5 @@
 ﻿using DansDevTools.Helpers;
+using Il2CppInterop.Runtime.Injection;
 using SPTushonka.Common.Http;
 using System;
 using System.Collections.Generic;
@@ -10,10 +11,10 @@ using System.Threading.Tasks;
 
 namespace DansDevTools.Utils
 {
-    internal static class ConfigUtil
+    internal class ConfigUtil : Il2CppSystem.Object
     {
-        private static Configuration.ModConfig? _currentConfig;
-        public static Configuration.ModConfig CurrentConfig
+        private Configuration.ModConfig? _currentConfig = null;
+        public Configuration.ModConfig CurrentConfig
         {
             get
             {
@@ -26,7 +27,24 @@ namespace DansDevTools.Utils
             }
         }
 
-        private static void GetConfig()
+        public ConfigUtil(IntPtr pointer) : base(pointer)
+        {
+
+        }
+
+        public ConfigUtil() : base(ClassInjector.DerivedConstructorPointer<ConfigUtil>())
+        {
+            ClassInjector.DerivedConstructorBody(this);
+            ClassInjector.InvokeBaseConstructor<Il2CppSystem.Object>(this);
+        }
+
+        public void ReloadConfig()
+        {
+            _currentConfig = null;
+            Configuration.ModConfig reloadedConfig = CurrentConfig;
+        }
+
+        private void GetConfig()
         {
             string routeName = SharedRouterHelpers.GetRoutePath("GetConfig");
 

@@ -1,4 +1,4 @@
-﻿using DansDevTools.Utils;
+﻿using DansDevTools.Utils.Config;
 using SPTarkov.Server.Core.Helpers.Server;
 using System;
 using System.Collections.Generic;

@@ -15,6 +15,8 @@ namespace DansDevTools
     [BepInPlugin(ModInfo.GUID, ModInfo.MODNAME, ModInfo.MOD_VERSION)]
     internal class DansDevToolsPlugin : BasePlugin
     {
+        private static ConfigWebSocketUtil? _configUpdateWebSocket = null;
+
         public static ConfigEntry<bool> GodMode = null!;
         public static ConfigEntry<bool> InfiniteStamina = null!;
         public static ConfigEntry<bool> InfiniteHydrationAndEnergy = null!;
@@ -25,16 +27,19 @@ namespace DansDevTools
             Log.LogInfo("Loading DansDevTools...");
 
             Singleton<LoggingUtil>.Create(new LoggingUtil(Log));
+            Singleton<ConfigUtil>.Create(new ConfigUtil());
 
-            if (ConfigUtil.CurrentConfig.Enabled)
+            if (Singleton<ConfigUtil>.Instance.CurrentConfig.Enabled)
             {
                 Singleton<LoggingUtil>.Instance.LogInfo("Loading DansDevTools...enabled");
+
+                InitWebSocket();
 
                 new BotsControllerSetSettingsPatch().Enable();
                 new GodModePatch().Enable();
                 new IsDayByHourPatch().Enable();
 
-                if (ConfigUtil.CurrentConfig.FreeLabyrinthAccess)
+                if (Singleton<ConfigUtil>.Instance.CurrentConfig.FreeLabyrinthAccess)
                 {
                     new LabyrinthScavExfilPatch().Enable();
                 }
@@ -43,6 +48,22 @@ namespace DansDevTools
             }
 
             Singleton<LoggingUtil>.Instance.LogInfo("Loading DansDevTools...done.");
+        }
+
+        private static void InitWebSocket()
+        {
+            _configUpdateWebSocket = new ConfigWebSocketUtil();
+            _configUpdateWebSocket.Connect();
+
+            UnityEngine.Application.quitting += OnApplicationQuitting;
+        }
+
+        private static void OnApplicationQuitting()
+        {
+            UnityEngine.Application.quitting -= OnApplicationQuitting;
+
+            _configUpdateWebSocket?.Dispose();
+            _configUpdateWebSocket = null;
         }
 
         private void AddConfigOptions(ConfigFile Config)

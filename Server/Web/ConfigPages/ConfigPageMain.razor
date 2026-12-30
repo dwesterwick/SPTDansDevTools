@@ -1,8 +1,12 @@
 ﻿@page "/DansDevTools"
-@inject DansDevTools.Utils.ConfigUtil ConfigUtil
-@inject DansDevTools.Routers.RaidStateRouter RaidStateRouter
+
 @using Microsoft.AspNetCore.Authorization
 @using MudBlazor
+
+@inject DansDevTools.Utils.Config.ConfigUtil ConfigUtil
+@inject DansDevTools.Routers.RaidStateRouter RaidStateRouter
+@inject DansDevTools.Utils.Config.ConfigChangeTrackerUtil ConfigChangeTracker
+
 @layout SPTarkov.Server.Web.Layout.BaseMudBlazorLayout
 @rendermode Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer
 @attribute [AllowAnonymous]
@@ -71,9 +75,9 @@
             </fieldset>
 
             <div class="sic-savebar config-actions">
-                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(HasPendingChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!HasPendingChanges)" OnClick="ApplyNow">Apply Now</MudButton>
-                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(CanSaveToDisk ? "color: #0b0b0e !important;" : null)" Disabled="@(!CanSaveToDisk)" OnClick="SaveToDisk">Save to Disk</MudButton>
-                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(HasPendingChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!HasPendingChanges)" OnClick="UndoAllChanges">Undo All Changes</MudButton>
+                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(HasPendingChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!HasPendingChanges)" OnClick="ApplyStagedChanges">Apply Now</MudButton>
+                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(CanSaveToDisk ? "color: #0b0b0e !important;" : null)" Disabled="@(!CanSaveToDisk)" OnClick="SaveChangesToDisk">Save to Disk</MudButton>
+                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(HasPendingChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!HasPendingChanges)" OnClick="UndoAllStagedChanges">Undo All Changes</MudButton>
                 @if (_statusMessage is not null)
                 {
                     <span class="spt-muted config-action-status" role="status">@_statusMessage</span>
@@ -84,99 +88,98 @@
 </div>
 
 @code {
-    private bool IsInRaid => !RaidStateRouter.IsInRaid;
+    private bool IsInRaid => RaidStateRouter.IsInRaid;
 
-    private DansDevTools.Utils.ConfigChangeTracker<DansDevTools.Configuration.ModConfig> _configChanges = null!;
     private string? _statusMessage;
 
-    private bool HasPendingChanges => _configChanges.HasStagedChanges;
-    private bool CanSaveToDisk => !HasPendingChanges && _configChanges.HasAppliedChangesFromInitial;
+    private bool HasPendingChanges => ConfigChangeTracker.HasStagedChanges;
+    private bool CanSaveToDisk => !HasPendingChanges && ConfigChangeTracker.HasAppliedChangesFromInitial;
 
     protected override void OnInitialized()
     {
-        _configChanges = new(ConfigUtil.CurrentConfig);
+        
     }
 
     private bool Enabled
     {
-        get => _configChanges.Staged.Enabled;
+        get => ConfigChangeTracker.Staged.Enabled;
         set => SetStagedValue(config => config.Enabled, value);
     }
 
     private bool Debug
     {
-        get => _configChanges.Staged.Debug;
+        get => ConfigChangeTracker.Staged.Debug;
         set => SetStagedValue(config => config.Debug, value);
     }
 
     private int ScavCooldownTime
     {
-        get => _configChanges.Staged.ScavCooldownTime;
+        get => ConfigChangeTracker.Staged.ScavCooldownTime;
         set => SetStagedValue(config => config.ScavCooldownTime, value);
     }
 
     private bool FreeLabsAccess
     {
-        get => _configChanges.Staged.FreeLabsAccess;
+        get => ConfigChangeTracker.Staged.FreeLabsAccess;
         set => SetStagedValue(config => config.FreeLabsAccess, value);
     }
 
     private bool FreeLabyrinthAccess
     {
-        get => _configChanges.Staged.FreeLabyrinthAccess;
+        get => ConfigChangeTracker.Staged.FreeLabyrinthAccess;
         set => SetStagedValue(config => config.FreeLabyrinthAccess, value);
     }
 
     private int MinLevelForFleaValue
     {
-        get => _configChanges.Staged.MinLevelForFlea;
+        get => ConfigChangeTracker.Staged.MinLevelForFlea;
         set => SetStagedValue(config => config.MinLevelForFlea, value);
     }
 
     private bool FullLengthScavRaids
     {
-        get => _configChanges.Staged.FullLengthScavRaids;
+        get => ConfigChangeTracker.Staged.FullLengthScavRaids;
         set => SetStagedValue(config => config.FullLengthScavRaids, value);
     }
 
     private bool AlwaysHaveAirdrops
     {
-        get => _configChanges.Staged.AlwaysHaveAirdrops;
+        get => ConfigChangeTracker.Staged.AlwaysHaveAirdrops;
         set => SetStagedValue(config => config.AlwaysHaveAirdrops, value);
     }
 
     private bool BossesAlwaysSpawn
     {
-        get => _configChanges.Staged.BossesAlwaysSpawn;
+        get => ConfigChangeTracker.Staged.BossesAlwaysSpawn;
         set => SetStagedValue(config => config.BossesAlwaysSpawn, value);
     }
 
     private bool SeasonAlwaysSummer
     {
-        get => _configChanges.Staged.SeasonAlwaysSummer;
+        get => ConfigChangeTracker.Staged.SeasonAlwaysSummer;
         set => SetStagedValue(config => config.SeasonAlwaysSummer, value);
     }
 
     private bool FastInsuranceReturns
     {
-        get => _configChanges.Staged.FastInsuranceReturns;
+        get => ConfigChangeTracker.Staged.FastInsuranceReturns;
         set => SetStagedValue(config => config.FastInsuranceReturns, value);
     }
 
     private bool GuaranteedInsuranceReturns
     {
-        get => _configChanges.Staged.GuaranteedInsuranceReturns;
+        get => ConfigChangeTracker.Staged.GuaranteedInsuranceReturns;
         set => SetStagedValue(config => config.GuaranteedInsuranceReturns, value);
     }
 
     private bool HasPendingChange<T>(System.Linq.Expressions.Expression<Func<DansDevTools.Configuration.ModConfig, T>> selector)
     {
-        return _configChanges.HasPendingChange(selector);
+        return ConfigChangeTracker.HasPendingChange(selector);
     }
 
     private void SetStagedValue<T>(System.Linq.Expressions.Expression<Func<DansDevTools.Configuration.ModConfig, T>> selector, T value)
     {
-        if (!_configChanges.SetStagedValue(selector, value))
+        if (!ConfigChangeTracker.SetStagedValue(selector, value))
         {
             return;
         }
@@ -186,40 +189,40 @@
 
     private void Undo<T>(System.Linq.Expressions.Expression<Func<DansDevTools.Configuration.ModConfig, T>> selector)
     {
-        _configChanges.Undo(selector);
+        ConfigChangeTracker.Undo(selector);
         _statusMessage = null;
     }
 
-    private void UndoAllChanges()
+    private void UndoAllStagedChanges()
     {
         if (!HasPendingChanges)
         {
             return;
         }
 
-        _configChanges.UndoAll();
+        ConfigChangeTracker.UndoAllStagedChanges();
         _statusMessage = "All staged changes were undone.";
     }
 
-    private void ApplyNow()
+    private async Task ApplyStagedChanges()
     {
         if (!HasPendingChanges)
         {
             return;
         }
 
-        _configChanges.Apply();
+        await ConfigChangeTracker.ApplyStagedChanges();
         _statusMessage = "Staged settings applied to the server.";
     }
 
-    private void SaveToDisk()
+    private void SaveChangesToDisk()
     {
         if (!CanSaveToDisk)
         {
             return;
         }
 
-        ConfigUtil.SaveConfig(_configChanges.Current);
+        ConfigChangeTracker.SaveChangesToDisk();
         _statusMessage = "Applied settings saved to config.json.";
     }
 }

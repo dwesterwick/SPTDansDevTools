@@ -1,4 +1,5 @@
 ﻿using DansDevTools.Helpers;
+using DansDevTools.Utils.Config;
 
 namespace DansDevTools.Utils.ModIntegrityTests
 {

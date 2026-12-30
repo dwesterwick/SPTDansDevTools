@@ -4,7 +4,7 @@ using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Helpers.Server;
 using System.Reflection;
 
-namespace DansDevTools.Utils
+namespace DansDevTools.Utils.Config
 {
     [Injectable(InjectionType.Singleton)]
     public class ConfigUtil
@@ -53,17 +53,9 @@ namespace DansDevTools.Utils
             return _modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
         }
 
-        public void SaveCurrentConfig()
+        public void SaveConfigToDisk()
         {
-            SaveConfig(CurrentConfig);
-        }
-
-        public void SaveConfig(ModConfig config)
-        {
-            ArgumentNullException.ThrowIfNull(config);
-
-            string configPath = Path.Combine(ConfigFileDirectory, FILENAME_CONFIG);
-            File.WriteAllText(configPath, ConfigHelpers.SerializePretty(config));
+            SaveObject(CurrentConfig, FILENAME_CONFIG);
         }
 
         private T GetObject<T>(string filename)
@@ -76,6 +68,17 @@ namespace DansDevTools.Utils
             }
 
             return obj;
+        }
+
+        private void SaveObject<T>(T obj,  string filename)
+        {
+            if (obj == null)
+            {
+                throw new InvalidOperationException($"Cannot not serialize null object to {filename}");
+            }
+
+            string configPath = Path.Combine(ConfigFileDirectory, filename);
+            File.WriteAllText(configPath, ConfigHelpers.SerializePretty(obj));
         }
     }
 }

@@ -12,6 +12,7 @@
     <Content Include="$(MSBuildThisFileDirectory)Config\config.json" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Configuration\Internal\ConfigUpdateNotification.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Configuration\ModConfig.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Helpers\SharedConfigHelpers.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Helpers\SharedRouterHelpers.cs" />
@@ -24,5 +25,8 @@
     </None>
     <None Include="$(MSBuildThisFileDirectory)CreatePackageAfterBuild.ps1" />
     <None Include="$(MSBuildThisFileDirectory)UpdateModInfoBeforeBuild.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="$(MSBuildThisFileDirectory)WebSockets\" />
   </ItemGroup>
 </Project>
