@@ -6,26 +6,22 @@
     width: 100%;
 }
 
-.config-label-disabled {
-    color: #52525b;
-}
-
-.config-row-pending {
-    position: relative;
-}
-
-.config-row-pending::before {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 3px;
-    background: #38bdf8;
-    content: "";
-}
-
 .config-page {
     padding-bottom: 88px;
+}
+
+.config-card {
+    width: min(100%, 800px);
+}
+
+.config-section-title {
+    font-size: 1.1rem;
+    margin: 0 0 8px;
+}
+
+.config-section-title-spaced {
+    margin-top: 8px;
+    padding-top: 8px;
 }
 
 .config-actions {
@@ -47,50 +43,11 @@
     background: #111116;
 }
 
-.config-actions > * {
+.config-page ::deep .config-action-button {
     flex-shrink: 0;
 }
 
 .config-action-status {
+    flex-shrink: 0;
     white-space: nowrap;
-}
-
-.sic-switch-input {
-    appearance: none;
-    position: relative;
-    width: 34px;
-    height: 20px;
-    flex: 0 0 auto;
-    margin: 0;
-    border: 0;
-    border-radius: 999px;
-    background: #33333a;
-    cursor: pointer;
-    transition: background 120ms ease;
-}
-
-.sic-switch-input::before {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #a1a1aa;
-    transition: transform 120ms ease, background 120ms ease;
-}
-
-.sic-switch-input:checked {
-    background: #facc15;
-}
-
-.sic-switch-input:checked::before {
-    transform: translateX(14px);
-    background: #0b0b0e;
-}
-
-.sic-switch-input:focus-visible {
-    outline: 2px solid #38bdf8;
-    outline-offset: 3px;
 }
