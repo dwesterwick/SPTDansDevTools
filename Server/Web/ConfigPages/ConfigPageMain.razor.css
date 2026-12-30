@@ -1,3 +1,44 @@
+.config-disabled-group {
+    border: 0;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.config-label-disabled {
+    color: #52525b;
+}
+
+.config-page {
+    padding-bottom: 88px;
+}
+
+.config-actions {
+    position: fixed !important;
+    left: 24px;
+    right: auto;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: min(calc(100vw - 48px), 800px);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid #2a2a30;
+    background: #111116;
+}
+
+@media (max-width: 575px) {
+    .config-actions {
+        left: 12px;
+        width: calc(100vw - 24px);
+    }
+}
+
 .sic-switch-input {
     appearance: none;
     position: relative;

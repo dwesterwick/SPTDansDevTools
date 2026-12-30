@@ -1,12 +1,13 @@
 ﻿@page "/DansDevTools"
 @inject DansDevTools.Utils.ConfigUtil ConfigUtil
+@inject DansDevTools.Routers.RaidStateRouter RaidStateRouter
 @using Microsoft.AspNetCore.Authorization
 @using MudBlazor
 @layout SPTarkov.Server.Web.Layout.BaseMudBlazorLayout
 @rendermode Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer
 @attribute [AllowAnonymous]
 
-<div class="sic-page">
+<div class="sic-page config-page">
     <div class="sic-main">
         <header class="sic-header">
             <div class="sic-header-text">
@@ -19,14 +20,8 @@
         </header>
 
         <section class="sic-card" style="width: min(100%, 800px);">
+            <h2 style="font-size: 1.1rem; margin: 0 0 8px;">Configurable at All Times</h2>
             <div class="spt-rows">
-                <div class="spt-row">
-                    <span class="spt-row-label">Enable mod</span>
-                    <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
-                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Enabled" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Enable mod" Disabled="@(!HasPendingChange(config => config.Enabled))" OnClick="() => Undo(config => config.Enabled, (config, value) => config.Enabled = value)" />
-                    </div>
-                </div>
                 <div class="spt-row">
                     <span class="spt-row-label">Debug logging</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
@@ -65,34 +60,6 @@
                     </div>
                 </div>
                 <div class="spt-row">
-                    <span class="spt-row-label">Full-length Scav raids</span>
-                    <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
-                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FullLengthScavRaids" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Full-length Scav raids" Disabled="@(!HasPendingChange(config => config.FullLengthScavRaids))" OnClick="() => Undo(config => config.FullLengthScavRaids, (config, value) => config.FullLengthScavRaids = value)" />
-                    </div>
-                </div>
-                <div class="spt-row">
-                    <span class="spt-row-label">Always have airdrops</span>
-                    <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
-                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="AlwaysHaveAirdrops" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always have airdrops" Disabled="@(!HasPendingChange(config => config.AlwaysHaveAirdrops))" OnClick="() => Undo(config => config.AlwaysHaveAirdrops, (config, value) => config.AlwaysHaveAirdrops = value)" />
-                    </div>
-                </div>
-                <div class="spt-row">
-                    <span class="spt-row-label">Bosses always spawn</span>
-                    <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
-                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="BossesAlwaysSpawn" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Bosses always spawn" Disabled="@(!HasPendingChange(config => config.BossesAlwaysSpawn))" OnClick="() => Undo(config => config.BossesAlwaysSpawn, (config, value) => config.BossesAlwaysSpawn = value)" />
-                    </div>
-                </div>
-                <div class="spt-row">
-                    <span class="spt-row-label">Always use summer season</span>
-                    <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
-                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="SeasonAlwaysSummer" />
-                        <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always use summer season" Disabled="@(!HasPendingChange(config => config.SeasonAlwaysSummer))" OnClick="() => Undo(config => config.SeasonAlwaysSummer, (config, value) => config.SeasonAlwaysSummer = value)" />
-                    </div>
-                </div>
-                <div class="spt-row">
                     <span class="spt-row-label">Fast insurance returns</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FastInsuranceReturns" />
@@ -108,7 +75,48 @@
                 </div>
             </div>
 
-            <div class="sic-savebar" style="padding: 12px 0 0; border-top: 0; background: transparent;">
+            <h2 style="font-size: 1.1rem; margin: 16px 0 8px;">Not Configurable In-Raid</h2>
+            <fieldset class="config-disabled-group" disabled="@IsInRaid">
+                <div class="spt-rows">
+                    <div class="spt-row">
+                        <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Enable mod</span>
+                        <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
+                            <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="Enabled" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Enable mod" Disabled="@(IsInRaid || !HasPendingChange(config => config.Enabled))" OnClick="() => Undo(config => config.Enabled, (config, value) => config.Enabled = value)" />
+                        </div>
+                    </div>
+                    <div class="spt-row">
+                        <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Full-length Scav raids</span>
+                        <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
+                            <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="FullLengthScavRaids" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Full-length Scav raids" Disabled="@(IsInRaid || !HasPendingChange(config => config.FullLengthScavRaids))" OnClick="() => Undo(config => config.FullLengthScavRaids, (config, value) => config.FullLengthScavRaids = value)" />
+                        </div>
+                    </div>
+                    <div class="spt-row">
+                        <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Always have airdrops</span>
+                        <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
+                            <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="AlwaysHaveAirdrops" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always have airdrops" Disabled="@(IsInRaid || !HasPendingChange(config => config.AlwaysHaveAirdrops))" OnClick="() => Undo(config => config.AlwaysHaveAirdrops, (config, value) => config.AlwaysHaveAirdrops = value)" />
+                        </div>
+                    </div>
+                    <div class="spt-row">
+                        <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Bosses always spawn</span>
+                        <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
+                            <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="BossesAlwaysSpawn" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Bosses always spawn" Disabled="@(IsInRaid || !HasPendingChange(config => config.BossesAlwaysSpawn))" OnClick="() => Undo(config => config.BossesAlwaysSpawn, (config, value) => config.BossesAlwaysSpawn = value)" />
+                        </div>
+                    </div>
+                    <div class="spt-row">
+                        <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Always use summer season</span>
+                        <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
+                            <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="SeasonAlwaysSummer" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always use summer season" Disabled="@(IsInRaid || !HasPendingChange(config => config.SeasonAlwaysSummer))" OnClick="() => Undo(config => config.SeasonAlwaysSummer, (config, value) => config.SeasonAlwaysSummer = value)" />
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="sic-savebar config-actions">
                 <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" Disabled="@(!HasPendingChanges)" OnClick="ApplyNow">Apply Now</MudButton>
                 <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" Disabled="@(!_canSaveAppliedChanges)" OnClick="SaveToDisk">Save to Disk</MudButton>
                 @if (_status is not null)
@@ -121,6 +129,8 @@
 </div>
 
 @code {
+    private bool IsInRaid => RaidStateRouter.IsInRaid;
+
     private DansDevTools.Configuration.ModConfig _stagedConfig = new();
     private string? _status;
     private bool _canSaveAppliedChanges;
