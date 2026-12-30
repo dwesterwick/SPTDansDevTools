@@ -40,6 +40,12 @@
                     <ConfigSettingRow Label="Free Labyrinth access" Pending="@HasPendingChange(config => config.FreeLabyrinthAccess)" OnUndo="@(() => Undo(config => config.FreeLabyrinthAccess))">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabyrinthAccess" />
                     </ConfigSettingRow>
+                    <ConfigSettingRow Label="Free Icebreaker access" Pending="@HasPendingChange(config => config.FreeIcebreakerAccess)" OnUndo="@(() => Undo(config => config.FreeIcebreakerAccess))">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeIcebreakerAccess" />
+                    </ConfigSettingRow>
+                    <ConfigSettingRow Label="Free Terminal access" Pending="@HasPendingChange(config => config.FreeTerminalAccess)" OnUndo="@(() => Undo(config => config.FreeTerminalAccess))">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeTerminalAccess" />
+                    </ConfigSettingRow>
                     <ConfigSettingRow Label="Minimum level for flea market" Pending="@HasPendingChange(config => config.MinLevelForFlea)" WideControls="true" OnUndo="@(() => Undo(config => config.MinLevelForFlea))">
                         <MudSlider T="int" Color="Color.Warning" Min="0" Max="70" Step="1" aria-label="Minimum level for flea market" @bind-Value="MinLevelForFleaValue" />
                         <output class="config-setting-value">@MinLevelForFleaValue</output>
@@ -128,6 +134,18 @@
     {
         get => ConfigChangeTracker.Staged.FreeLabyrinthAccess;
         set => SetStagedValue(config => config.FreeLabyrinthAccess, value);
+    }
+
+    private bool FreeIcebreakerAccess
+    {
+        get => ConfigChangeTracker.Staged.FreeIcebreakerAccess;
+        set => SetStagedValue(config => config.FreeIcebreakerAccess, value);
+    }
+
+    private bool FreeTerminalAccess
+    {
+        get => ConfigChangeTracker.Staged.FreeTerminalAccess;
+        set => SetStagedValue(config => config.FreeTerminalAccess, value);
     }
 
     private int MinLevelForFleaValue

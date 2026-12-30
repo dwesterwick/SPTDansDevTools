@@ -20,6 +20,12 @@ namespace DansDevTools.Configuration
         [DataMember(Name = "free_labyrinth_access", IsRequired = true)]
         public bool FreeLabyrinthAccess { get; set; } = false;
 
+        [DataMember(Name = "free_icebreaker_access", IsRequired = true)]
+        public bool FreeIcebreakerAccess { get; set; } = false;
+
+        [DataMember(Name = "free_terminal_access", IsRequired = true)]
+        public bool FreeTerminalAccess { get; set; } = false;
+
         [DataMember(Name = "min_level_for_flea", IsRequired = true)]
         public int MinLevelForFlea { get; set; } = 15;
 

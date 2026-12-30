@@ -15,6 +15,8 @@ public class MapRestrictionRemovalService : AbstractService
 {
     private const string LABS_ID = "laboratory";
     private const string LABYRINTH_ID = "labyrinth";
+    private const string ICEBRAKER_ID = "icebreaker";
+    private const string TERMINAL_ID = "terminal";
 
     private LocationTable _locationTable;
     private LocationConfig _locationConfig = null!;
@@ -29,31 +31,37 @@ public class MapRestrictionRemovalService : AbstractService
     {
         if (Config.CurrentConfig.FreeLabsAccess)
         {
-            RemoveLabsRestrictions();
+            RemoveRestrictions(LABS_ID);
         }
 
         if (Config.CurrentConfig.FreeLabyrinthAccess)
         {
-            RemoveLabyrinthRestrictions();
+            RemoveRestrictions(LABYRINTH_ID);
+        }
+
+        if (Config.CurrentConfig.FreeIcebreakerAccess)
+        {
+            RemoveRestrictions(ICEBRAKER_ID);
+        }
+
+        if (Config.CurrentConfig.FreeTerminalAccess)
+        {
+            RemoveRestrictions(TERMINAL_ID);
         }
     }
 
-    private void RemoveLabsRestrictions()
+    private void RemoveRestrictions(string locationId)
     {
-        Location labsLocation = _locationTable.GetAndVerifyLocation(LABS_ID);
-        labsLocation.Base.AccessKeys = [];
-        labsLocation.Base.DisabledForScav = false;
+        Location location = _locationTable.GetAndVerifyLocation(locationId);
+        location.Base.Enabled = true;
+        location.Base.EnableCoop = true;
+        location.Base.Locked = false;
+        location.Base.LockedByQuest = false;
+        location.Base.Access = null;
+        location.Base.AccessKeys = [];
+        location.Base.AccessKeysPvE = [];
+        location.Base.DisabledForScav = false;
 
-        Logger.Info($"Removed restrictions for {LABS_ID}");
-    }
-
-    private void RemoveLabyrinthRestrictions()
-    {
-        Location labsLocation = _locationTable.GetAndVerifyLocation(LABYRINTH_ID);
-        labsLocation.Base.Enabled = true;
-        labsLocation.Base.AccessKeys = [];
-        labsLocation.Base.DisabledForScav = false;
-
-        Logger.Info($"Removed restrictions for {LABYRINTH_ID}");
+        Logger.Info($"Removed restrictions for {locationId}");
     }
 }
