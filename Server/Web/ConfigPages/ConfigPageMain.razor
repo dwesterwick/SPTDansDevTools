@@ -22,14 +22,14 @@
         <section class="sic-card" style="width: min(100%, 800px);">
             <h2 style="font-size: 1.1rem; margin: 0 0 8px;">Configurable at All Times</h2>
             <div class="spt-rows">
-                <div class="spt-row">
+                <div class="spt-row" style="@(HasPendingChange(config => config.Debug) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                     <span class="spt-row-label">Debug logging</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Debug" />
                         <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Debug logging" Disabled="@(!HasPendingChange(config => config.Debug))" OnClick="() => Undo(config => config.Debug, (config, value) => config.Debug = value)" />
                     </div>
                 </div>
-                <div class="spt-row">
+                <div class="spt-row" style="@(HasPendingChange(config => config.ScavCooldownTime) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                     <label class="spt-row-label" for="scav-cooldown-time">Scav cooldown time (seconds)</label>
                     <div class="spt-row-controls" style="width: min(100%, 340px); display: flex; align-items: center; gap: 8px;">
                         <MudSlider T="int" Color="Color.Warning" Min="0" Max="18000" Step="60" aria-label="Scav cooldown time" @bind-Value="ScavCooldownTime" />
@@ -37,21 +37,21 @@
                         <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Scav cooldown time" Disabled="@(!HasPendingChange(config => config.ScavCooldownTime))" OnClick="() => Undo(config => config.ScavCooldownTime, (config, value) => config.ScavCooldownTime = value)" />
                     </div>
                 </div>
-                <div class="spt-row">
+                <div class="spt-row" style="@(HasPendingChange(config => config.FreeLabsAccess) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                     <span class="spt-row-label">Free Labs access</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabsAccess" />
                         <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Free Labs access" Disabled="@(!HasPendingChange(config => config.FreeLabsAccess))" OnClick="() => Undo(config => config.FreeLabsAccess, (config, value) => config.FreeLabsAccess = value)" />
                     </div>
                 </div>
-                <div class="spt-row">
+                <div class="spt-row" style="@(HasPendingChange(config => config.FreeLabyrinthAccess) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                     <span class="spt-row-label">Free Labyrinth access</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabyrinthAccess" />
                         <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Free Labyrinth access" Disabled="@(!HasPendingChange(config => config.FreeLabyrinthAccess))" OnClick="() => Undo(config => config.FreeLabyrinthAccess, (config, value) => config.FreeLabyrinthAccess = value)" />
                     </div>
                 </div>
-                <div class="spt-row">
+                <div class="spt-row" style="@(HasPendingChange(config => config.MinLevelForFlea) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                     <label class="spt-row-label" for="min-level-for-flea">Minimum level for flea market</label>
                     <div class="spt-row-controls" style="width: min(100%, 340px); display: flex; align-items: center; gap: 8px;">
                         <MudSlider T="int" Color="Color.Warning" Min="0" Max="70" Step="1" aria-label="Minimum level for flea market" @bind-Value="MinLevelForFleaValue" />
@@ -59,14 +59,14 @@
                         <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Minimum level for flea market" Disabled="@(!HasPendingChange(config => config.MinLevelForFlea))" OnClick="() => Undo(config => config.MinLevelForFlea, (config, value) => config.MinLevelForFlea = value)" />
                     </div>
                 </div>
-                <div class="spt-row">
+                <div class="spt-row" style="@(HasPendingChange(config => config.FastInsuranceReturns) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                     <span class="spt-row-label">Fast insurance returns</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FastInsuranceReturns" />
                         <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Fast insurance returns" Disabled="@(!HasPendingChange(config => config.FastInsuranceReturns))" OnClick="() => Undo(config => config.FastInsuranceReturns, (config, value) => config.FastInsuranceReturns = value)" />
                     </div>
                 </div>
-                <div class="spt-row">
+                <div class="spt-row" style="@(HasPendingChange(config => config.GuaranteedInsuranceReturns) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                     <span class="spt-row-label">Guaranteed insurance returns</span>
                     <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                         <MudSwitch T="bool" Color="Color.Warning" @bind-Value="GuaranteedInsuranceReturns" />
@@ -78,35 +78,35 @@
             <h2 style="font-size: 1.1rem; margin: 16px 0 8px;">Not Configurable In-Raid</h2>
             <fieldset class="config-disabled-group" disabled="@IsInRaid">
                 <div class="spt-rows">
-                    <div class="spt-row">
+                    <div class="spt-row" style="@(HasPendingChange(config => config.Enabled) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                         <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Enable mod</span>
                         <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                             <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="Enabled" />
                             <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Enable mod" Disabled="@(IsInRaid || !HasPendingChange(config => config.Enabled))" OnClick="() => Undo(config => config.Enabled, (config, value) => config.Enabled = value)" />
                         </div>
                     </div>
-                    <div class="spt-row">
+                    <div class="spt-row" style="@(HasPendingChange(config => config.FullLengthScavRaids) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                         <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Full-length Scav raids</span>
                         <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                             <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="FullLengthScavRaids" />
                             <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Full-length Scav raids" Disabled="@(IsInRaid || !HasPendingChange(config => config.FullLengthScavRaids))" OnClick="() => Undo(config => config.FullLengthScavRaids, (config, value) => config.FullLengthScavRaids = value)" />
                         </div>
                     </div>
-                    <div class="spt-row">
+                    <div class="spt-row" style="@(HasPendingChange(config => config.AlwaysHaveAirdrops) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                         <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Always have airdrops</span>
                         <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                             <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="AlwaysHaveAirdrops" />
                             <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Always have airdrops" Disabled="@(IsInRaid || !HasPendingChange(config => config.AlwaysHaveAirdrops))" OnClick="() => Undo(config => config.AlwaysHaveAirdrops, (config, value) => config.AlwaysHaveAirdrops = value)" />
                         </div>
                     </div>
-                    <div class="spt-row">
+                    <div class="spt-row" style="@(HasPendingChange(config => config.BossesAlwaysSpawn) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                         <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Bosses always spawn</span>
                         <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                             <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="BossesAlwaysSpawn" />
                             <MudIconButton Icon="@Icons.Material.Filled.Undo" Color="Color.Info" Size="Size.Small" aria-label="Undo Bosses always spawn" Disabled="@(IsInRaid || !HasPendingChange(config => config.BossesAlwaysSpawn))" OnClick="() => Undo(config => config.BossesAlwaysSpawn, (config, value) => config.BossesAlwaysSpawn = value)" />
                         </div>
                     </div>
-                    <div class="spt-row">
+                    <div class="spt-row" style="@(HasPendingChange(config => config.SeasonAlwaysSummer) ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
                         <span class="spt-row-label" style="@(IsInRaid ? "color: #6b7280 !important;" : null)">Always use summer season</span>
                         <div class="spt-row-controls" style="display: flex; align-items: center; gap: 8px;">
                             <MudSwitch T="bool" Color="Color.Warning" Disabled="@IsInRaid" @bind-Value="SeasonAlwaysSummer" />
@@ -116,12 +116,13 @@
                 </div>
             </fieldset>
 
-            <div class="sic-savebar config-actions">
-                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" Disabled="@(!HasPendingChanges)" OnClick="ApplyNow">Apply Now</MudButton>
-                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e;" Disabled="@(!_canSaveAppliedChanges)" OnClick="SaveToDisk">Save to Disk</MudButton>
+            <div class="sic-savebar config-actions" style="display: flex; flex-wrap: nowrap;">
+                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e; flex-shrink: 0;" Disabled="@(!HasPendingChanges)" OnClick="ApplyNow">Apply Now</MudButton>
+                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e; flex-shrink: 0;" Disabled="@(!_canSaveAppliedChanges)" OnClick="SaveToDisk">Save to Disk</MudButton>
+                <MudButton ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="color: #0b0b0e; flex-shrink: 0;" Disabled="@(!HasPendingChanges)" OnClick="UndoAllChanges">Undo All Changes</MudButton>
                 @if (_status is not null)
                 {
-                    <span class="spt-muted" role="status">@_status</span>
+                    <span class="spt-muted config-action-status" role="status" style="white-space: nowrap; flex-shrink: 0;">@_status</span>
                 }
             </div>
         </section>
@@ -247,6 +248,18 @@
     {
         SetStagedValue(selector(_stagedConfig), selector(ConfigUtil.CurrentConfig), value => assign(_stagedConfig, value));
         _status = null;
+    }
+
+    private void UndoAllChanges()
+    {
+        if (!HasPendingChanges)
+        {
+            return;
+        }
+
+        _stagedConfig = CloneConfig(ConfigUtil.CurrentConfig);
+        _canSaveAppliedChanges = false;
+        _status = "All staged changes were undone.";
     }
 
     private void ApplyNow()

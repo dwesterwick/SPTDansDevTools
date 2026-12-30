@@ -10,21 +10,36 @@
     color: #52525b;
 }
 
+.config-row-pending {
+    position: relative;
+}
+
+.config-row-pending::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: #38bdf8;
+    content: "";
+}
+
 .config-page {
     padding-bottom: 88px;
 }
 
 .config-actions {
     position: fixed !important;
-    left: 24px;
-    right: auto;
+    left: 8px;
+    right: 8px;
     bottom: 0;
     z-index: 1000;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 8px;
-    width: min(calc(100vw - 48px), 800px);
+    width: auto;
+    max-width: 1100px;
     box-sizing: border-box;
     margin: 0;
     padding: 12px 0;
@@ -32,11 +47,12 @@
     background: #111116;
 }
 
-@media (max-width: 575px) {
-    .config-actions {
-        left: 12px;
-        width: calc(100vw - 24px);
-    }
+.config-actions > * {
+    flex-shrink: 0;
+}
+
+.config-action-status {
+    white-space: nowrap;
 }
 
 .sic-switch-input {
