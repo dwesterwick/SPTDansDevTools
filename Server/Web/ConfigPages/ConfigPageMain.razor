@@ -21,31 +21,33 @@
 
         <section class="sic-card config-card" style="width: min(100%, 800px); max-width: 800px;">
             <h2 class="config-section-title">Configurable at All Times</h2>
-            <div class="spt-rows">
-                <ConfigSettingRow Label="Debug logging" Pending="@HasPendingChange(config => config.Debug)" OnUndo="@(() => Undo(config => config.Debug))">
-                    <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Debug" />
-                </ConfigSettingRow>
-                <ConfigSettingRow Label="Scav cooldown time (seconds)" Pending="@HasPendingChange(config => config.ScavCooldownTime)" WideControls="true" OnUndo="@(() => Undo(config => config.ScavCooldownTime))">
-                    <MudSlider T="int" Color="Color.Warning" Min="0" Max="18000" Step="60" aria-label="Scav cooldown time" @bind-Value="ScavCooldownTime" />
-                    <output class="config-setting-value">@ScavCooldownTime</output>
-                </ConfigSettingRow>
-                <ConfigSettingRow Label="Free Labs access" Pending="@HasPendingChange(config => config.FreeLabsAccess)" OnUndo="@(() => Undo(config => config.FreeLabsAccess))">
-                    <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabsAccess" />
-                </ConfigSettingRow>
-                <ConfigSettingRow Label="Free Labyrinth access" Pending="@HasPendingChange(config => config.FreeLabyrinthAccess)" OnUndo="@(() => Undo(config => config.FreeLabyrinthAccess))">
-                    <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabyrinthAccess" />
-                </ConfigSettingRow>
-                <ConfigSettingRow Label="Minimum level for flea market" Pending="@HasPendingChange(config => config.MinLevelForFlea)" WideControls="true" OnUndo="@(() => Undo(config => config.MinLevelForFlea))">
-                    <MudSlider T="int" Color="Color.Warning" Min="0" Max="70" Step="1" aria-label="Minimum level for flea market" @bind-Value="MinLevelForFleaValue" />
-                    <output class="config-setting-value">@MinLevelForFleaValue</output>
-                </ConfigSettingRow>
-                <ConfigSettingRow Label="Fast insurance returns" Pending="@HasPendingChange(config => config.FastInsuranceReturns)" OnUndo="@(() => Undo(config => config.FastInsuranceReturns))">
-                    <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FastInsuranceReturns" />
-                </ConfigSettingRow>
-                <ConfigSettingRow Label="Guaranteed insurance returns" Pending="@HasPendingChange(config => config.GuaranteedInsuranceReturns)" OnUndo="@(() => Undo(config => config.GuaranteedInsuranceReturns))">
-                    <MudSwitch T="bool" Color="Color.Warning" @bind-Value="GuaranteedInsuranceReturns" />
-                </ConfigSettingRow>
-            </div>
+            <fieldset>
+                <div class="spt-rows">
+                    <ConfigSettingRow Label="Debug logging" Pending="@HasPendingChange(config => config.Debug)" OnUndo="@(() => Undo(config => config.Debug))">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="Debug" />
+                    </ConfigSettingRow>
+                    <ConfigSettingRow Label="Scav cooldown time (seconds)" Pending="@HasPendingChange(config => config.ScavCooldownTime)" WideControls="true" OnUndo="@(() => Undo(config => config.ScavCooldownTime))">
+                        <MudSlider T="int" Color="Color.Warning" Min="0" Max="18000" Step="60" aria-label="Scav cooldown time" @bind-Value="ScavCooldownTime" />
+                        <output class="config-setting-value">@ScavCooldownTime</output>
+                    </ConfigSettingRow>
+                    <ConfigSettingRow Label="Free Labs access" Pending="@HasPendingChange(config => config.FreeLabsAccess)" OnUndo="@(() => Undo(config => config.FreeLabsAccess))">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabsAccess" />
+                    </ConfigSettingRow>
+                    <ConfigSettingRow Label="Free Labyrinth access" Pending="@HasPendingChange(config => config.FreeLabyrinthAccess)" OnUndo="@(() => Undo(config => config.FreeLabyrinthAccess))">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FreeLabyrinthAccess" />
+                    </ConfigSettingRow>
+                    <ConfigSettingRow Label="Minimum level for flea market" Pending="@HasPendingChange(config => config.MinLevelForFlea)" WideControls="true" OnUndo="@(() => Undo(config => config.MinLevelForFlea))">
+                        <MudSlider T="int" Color="Color.Warning" Min="0" Max="70" Step="1" aria-label="Minimum level for flea market" @bind-Value="MinLevelForFleaValue" />
+                        <output class="config-setting-value">@MinLevelForFleaValue</output>
+                    </ConfigSettingRow>
+                    <ConfigSettingRow Label="Fast insurance returns" Pending="@HasPendingChange(config => config.FastInsuranceReturns)" OnUndo="@(() => Undo(config => config.FastInsuranceReturns))">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="FastInsuranceReturns" />
+                    </ConfigSettingRow>
+                    <ConfigSettingRow Label="Guaranteed insurance returns" Pending="@HasPendingChange(config => config.GuaranteedInsuranceReturns)" OnUndo="@(() => Undo(config => config.GuaranteedInsuranceReturns))">
+                        <MudSwitch T="bool" Color="Color.Warning" @bind-Value="GuaranteedInsuranceReturns" />
+                    </ConfigSettingRow>
+                </div>
+            </fieldset>
 
             <h2 class="config-section-title config-section-title-spaced" style="padding-top: 16px; margin-top: 8px;">Not Configurable In-Raid</h2>
             <fieldset class="config-disabled-group" disabled="@IsInRaid">
@@ -70,11 +72,11 @@
 
             <div class="sic-savebar config-actions">
                 <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(HasPendingChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!HasPendingChanges)" OnClick="ApplyNow">Apply Now</MudButton>
-                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(_canSaveAppliedChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!_canSaveAppliedChanges)" OnClick="SaveToDisk">Save to Disk</MudButton>
+                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(CanSaveToDisk ? "color: #0b0b0e !important;" : null)" Disabled="@(!CanSaveToDisk)" OnClick="SaveToDisk">Save to Disk</MudButton>
                 <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled" Style="@(HasPendingChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!HasPendingChanges)" OnClick="UndoAllChanges">Undo All Changes</MudButton>
-                @if (_status is not null)
+                @if (_statusMessage is not null)
                 {
-                    <span class="spt-muted config-action-status" role="status">@_status</span>
+                    <span class="spt-muted config-action-status" role="status">@_statusMessage</span>
                 }
             </div>
         </section>
@@ -85,10 +87,10 @@
     private bool IsInRaid => !RaidStateRouter.IsInRaid;
 
     private DansDevTools.Utils.ConfigChangeTracker<DansDevTools.Configuration.ModConfig> _configChanges = null!;
-    private string? _status;
-    private bool _canSaveAppliedChanges;
+    private string? _statusMessage;
 
-    private bool HasPendingChanges => _configChanges.HasChanges;
+    private bool HasPendingChanges => _configChanges.HasStagedChanges;
+    private bool CanSaveToDisk => !HasPendingChanges && _configChanges.HasAppliedChangesFromInitial;
 
     protected override void OnInitialized()
     {
@@ -179,15 +181,13 @@
             return;
         }
 
-        _canSaveAppliedChanges = false;
-        _status = null;
+        _statusMessage = null;
     }
 
     private void Undo<T>(System.Linq.Expressions.Expression<Func<DansDevTools.Configuration.ModConfig, T>> selector)
     {
         _configChanges.Undo(selector);
-        _canSaveAppliedChanges = false;
-        _status = null;
+        _statusMessage = null;
     }
 
     private void UndoAllChanges()
@@ -198,8 +198,7 @@
         }
 
         _configChanges.UndoAll();
-        _canSaveAppliedChanges = false;
-        _status = "All staged changes were undone.";
+        _statusMessage = "All staged changes were undone.";
     }
 
     private void ApplyNow()
@@ -210,19 +209,17 @@
         }
 
         _configChanges.Apply();
-        _canSaveAppliedChanges = true;
-        _status = "Staged settings applied to the server.";
+        _statusMessage = "Staged settings applied to the server.";
     }
 
     private void SaveToDisk()
     {
-        if (!_canSaveAppliedChanges)
+        if (!CanSaveToDisk)
         {
             return;
         }
 
-        ConfigUtil.SaveConfig(_configChanges.Staged);
-        _canSaveAppliedChanges = false;
-        _status = "Staged settings saved to config.json.";
+        ConfigUtil.SaveConfig(_configChanges.Current);
+        _statusMessage = "Applied settings saved to config.json.";
     }
 }

@@ -20,14 +20,19 @@ public sealed class ConfigChangeTracker<T> where T : class, new()
     {
         ArgumentNullException.ThrowIfNull(current);
         Current = current;
+        _initial = Clone(current);
         Staged = Clone(current);
     }
+
+    private readonly T _initial;
 
     public T Current { get; }
 
     public T Staged { get; private set; }
 
-    public bool HasChanges => ConfigProperties.Any(property => !PropertyValuesEqual(property, Staged, Current));
+    public bool HasStagedChanges => ConfigProperties.Any(property => !PropertyValuesEqual(property, Staged, Current));
+
+    public bool HasAppliedChangesFromInitial => ConfigProperties.Any(property => !PropertyValuesEqual(property, Current, _initial));
 
     public bool HasPendingChange<TValue>(Expression<Func<T, TValue>> propertySelector)
     {
