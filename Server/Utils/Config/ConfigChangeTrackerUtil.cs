@@ -64,6 +64,12 @@ public class ConfigChangeTrackerUtil
         _initial = Clone(Current);
     }
 
+    public bool HasPendingChange(string propertyName)
+    {
+        var property = GetProperty(propertyName);
+        return !property.ValuesEqual(Staged, Current);
+    }
+
     public bool HasPendingChange<TValue>(Expression<Func<ModConfig, TValue>> propertySelector)
     {
         var property = GetProperty(propertySelector);
@@ -80,6 +86,19 @@ public class ConfigChangeTrackerUtil
         }
 
         property.SetValue(Staged, value);
+        return true;
+    }
+
+    public bool Undo(string propertyName)
+    {
+        var property = GetProperty(propertyName);
+        var currentValue = property.GetValue(Current);
+        if (property.PropertyType.ValuesEqual(property.GetValue(Staged), currentValue))
+        {
+            return false;
+        }
+
+        property.SetValue(Staged, currentValue.Clone(property.PropertyType));
         return true;
     }
 
@@ -120,6 +139,17 @@ public class ConfigChangeTrackerUtil
         .GetProperties(BindingFlags.Instance | BindingFlags.Public)
         .Where(property => property.GetMethod is { IsPublic: true } && property.SetMethod is { IsPublic: true } && property.GetIndexParameters().Length == 0)
         .ToArray();
+
+    private static PropertyInfo GetProperty(string propertyName)
+    {
+        var property = typeof(ModConfig).GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public);
+        if (property is null || !ConfigProperties.Contains(property))
+        {
+            throw new ArgumentException($"'{propertyName}' is not a public writable configuration property.", nameof(propertyName));
+        }
+
+        return property;
+    }
 
     private static PropertyInfo GetProperty<TValue>(Expression<Func<ModConfig, TValue>> propertySelector)
     {

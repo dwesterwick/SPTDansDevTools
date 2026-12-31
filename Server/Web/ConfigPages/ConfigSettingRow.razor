@@ -26,11 +26,14 @@
     [Parameter]
     public bool WideControls { get; set; }
 
+    [Parameter, EditorRequired]
+    public string UndoPropertyName { get; set; } = string.Empty;
+
     [Parameter]
-    public EventCallback OnUndo { get; set; }
+    public EventCallback<string> OnUndo { get; set; }
 
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; } = default!;
 
-    private Task HandleUndo() => OnUndo.InvokeAsync();
+    private Task HandleUndo() => OnUndo.InvokeAsync(UndoPropertyName);
 }
