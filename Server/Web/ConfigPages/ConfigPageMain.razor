@@ -1,15 +1,16 @@
 ﻿@page "/DansDevTools"
 
 @using Microsoft.AspNetCore.Authorization
-@using MudBlazor
 @using DansDevTools.Configuration
+@using DansDevTools.Web.Common
 
-@inherits DansDevTools.Server.Web.ConfigPages.ConfigPageBase
+@inherits DansDevTools.Web.Common.ConfigPageBase
 
 @layout SPTarkov.Server.Web.Layout.BaseMudBlazorLayout
 @rendermode Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer
 @attribute [AllowAnonymous]
 
+<CascadingValue Value="this">
 <div class="sic-page config-page">
     <div class="sic-main">
         <header class="sic-header">
@@ -26,58 +27,34 @@
             <h2 class="config-section-title">Configurable at All Times</h2>
             <fieldset>
                 <div class="spt-rows">
-                    <ConfigSettingRow Label="Debug logging"
-                        Pending="@HasPendingChange(nameof(ModConfig.Debug))"
-                        UndoPropertyName="@nameof(ModConfig.Debug)" OnUndo="Undo">
-                        <MudSwitch T="bool" @bind-Value="StagedChanges.Debug" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                    <ConfigSettingRow Label="Debug logging" ConfigPropertyName="@nameof(ModConfig.Debug)">
+                        <ConfigSettingSwitch @bind-Value="StagedChanges.Debug" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Scav cooldown time (seconds)"
-                        Pending="@HasPendingChange(nameof(ModConfig.ScavCooldownTime))"
-                        WideControls="true"
-                        UndoPropertyName="@nameof(ModConfig.ScavCooldownTime)" OnUndo="Undo">
-                        <MudSlider T="int" Min="0" Max="18000" Step="60" aria-label="Scav cooldown time"
-                            @bind-Value="StagedChanges.ScavCooldownTime" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning">
-                        </MudSlider>
+                    <ConfigSettingRow Label="Scav cooldown time (seconds)" WideControls="true" ConfigPropertyName="@nameof(ModConfig.ScavCooldownTime)">
+                        <ConfigSettingSlider Min="0" Max="18000" Step="60" AriaLabel="Scav cooldown time" @bind-Value="StagedChanges.ScavCooldownTime" />
                         <output class="config-setting-value">@StagedChanges.ScavCooldownTime</output>
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Free Labs access"
-                        Pending="@HasPendingChange(nameof(ModConfig.FreeLabsAccess))"
-                        UndoPropertyName="@nameof(ModConfig.FreeLabsAccess)" OnUndo="Undo">
-                        <MudSwitch T="bool" @bind-Value="StagedChanges.FreeLabsAccess" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                    <ConfigSettingRow Label="Free Labs access" ConfigPropertyName="@nameof(ModConfig.FreeLabsAccess)">
+                        <ConfigSettingSwitch @bind-Value="StagedChanges.FreeLabsAccess" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Free Labyrinth access"
-                        Pending="@HasPendingChange(nameof(ModConfig.FreeLabyrinthAccess))"
-                        UndoPropertyName="@nameof(ModConfig.FreeLabyrinthAccess)" OnUndo="Undo">
-                        <MudSwitch T="bool" @bind-Value="StagedChanges.FreeLabyrinthAccess" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                    <ConfigSettingRow Label="Free Labyrinth access" ConfigPropertyName="@nameof(ModConfig.FreeLabyrinthAccess)">
+                        <ConfigSettingSwitch @bind-Value="StagedChanges.FreeLabyrinthAccess" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Free Icebreaker access"
-                        Pending="@HasPendingChange(nameof(ModConfig.FreeIcebreakerAccess))"
-                        UndoPropertyName="@nameof(ModConfig.FreeIcebreakerAccess)" OnUndo="Undo">
-                        <MudSwitch T="bool" @bind-Value="StagedChanges.FreeIcebreakerAccess" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                    <ConfigSettingRow Label="Free Icebreaker access" ConfigPropertyName="@nameof(ModConfig.FreeIcebreakerAccess)">
+                        <ConfigSettingSwitch @bind-Value="StagedChanges.FreeIcebreakerAccess" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Free Terminal access"
-                        Pending="@HasPendingChange(nameof(ModConfig.FreeTerminalAccess))"
-                        UndoPropertyName="@nameof(ModConfig.FreeTerminalAccess)" OnUndo="Undo">
-                        <MudSwitch T="bool" @bind-Value="StagedChanges.FreeTerminalAccess" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                    <ConfigSettingRow Label="Free Terminal access" ConfigPropertyName="@nameof(ModConfig.FreeTerminalAccess)">
+                        <ConfigSettingSwitch @bind-Value="StagedChanges.FreeTerminalAccess" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Minimum level for flea market"
-                        Pending="@HasPendingChange(nameof(ModConfig.MinLevelForFlea))"
-                        WideControls="true"
-                        UndoPropertyName="@nameof(ModConfig.MinLevelForFlea)" OnUndo="Undo">
-                        <MudSlider T="int" Min="0" Max="70" Step="1" aria-label="Minimum level for flea market"
-                            @bind-Value="StagedChanges.MinLevelForFlea" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning">
-                        </MudSlider>
+                    <ConfigSettingRow Label="Minimum level for flea market" WideControls="true" ConfigPropertyName="@nameof(ModConfig.MinLevelForFlea)">
+                        <ConfigSettingSlider Min="0" Max="70" Step="1" AriaLabel="Minimum level for flea market" @bind-Value="StagedChanges.MinLevelForFlea" />
                         <output class="config-setting-value">@StagedChanges.MinLevelForFlea</output>
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Fast insurance returns"
-                        Pending="@HasPendingChange(nameof(ModConfig.FastInsuranceReturns))"
-                        UndoPropertyName="@nameof(ModConfig.FastInsuranceReturns)" OnUndo="Undo">
-                        <MudSwitch T="bool" @bind-Value="StagedChanges.FastInsuranceReturns" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                    <ConfigSettingRow Label="Fast insurance returns" ConfigPropertyName="@nameof(ModConfig.FastInsuranceReturns)">
+                        <ConfigSettingSwitch @bind-Value="StagedChanges.FastInsuranceReturns" />
                     </ConfigSettingRow>
-                    <ConfigSettingRow Label="Guaranteed insurance returns"
-                        Pending="@HasPendingChange(nameof(ModConfig.GuaranteedInsuranceReturns))"
-                        UndoPropertyName="@nameof(ModConfig.GuaranteedInsuranceReturns)" OnUndo="Undo">
-                        <MudSwitch T="bool" @bind-Value="StagedChanges.GuaranteedInsuranceReturns" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                    <ConfigSettingRow Label="Guaranteed insurance returns" ConfigPropertyName="@nameof(ModConfig.GuaranteedInsuranceReturns)">
+                        <ConfigSettingSwitch @bind-Value="StagedChanges.GuaranteedInsuranceReturns" />
                     </ConfigSettingRow>
                 </div>
             </fieldset>
@@ -85,49 +62,28 @@
             <h2 class="config-section-title config-section-title-spaced" style="padding-top: 16px; margin-top: 8px;">Not Configurable In-Raid</h2>
             <fieldset class="config-disabled-group" disabled="@IsInRaid">
                 <div class="spt-rows">
-                        <ConfigSettingRow Label="Enable mod"
-                            Pending="@HasPendingChange(nameof(ModConfig.Enabled))"
-                            Disabled="@IsInRaid"
-                            UndoPropertyName="@nameof(ModConfig.Enabled)" OnUndo="Undo">
-                            <MudSwitch T="bool" Disabled="@IsInRaid" @bind-Value="StagedChanges.Enabled" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                        <ConfigSettingRow Label="Enable mod" Disabled="@IsInRaid" ConfigPropertyName="@nameof(ModConfig.Enabled)">
+                            <ConfigSettingSwitch Disabled="@IsInRaid" @bind-Value="StagedChanges.Enabled" />
                         </ConfigSettingRow>
-                        <ConfigSettingRow Label="Full-length Scav raids"
-                            Pending="@HasPendingChange(nameof(ModConfig.FullLengthScavRaids))"
-                            Disabled="@IsInRaid"
-                            UndoPropertyName="@nameof(ModConfig.FullLengthScavRaids)" OnUndo="Undo">
-                            <MudSwitch T="bool" Disabled="@IsInRaid" @bind-Value="StagedChanges.FullLengthScavRaids" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                        <ConfigSettingRow Label="Full-length Scav raids" Disabled="@IsInRaid" ConfigPropertyName="@nameof(ModConfig.FullLengthScavRaids)">
+                            <ConfigSettingSwitch Disabled="@IsInRaid" @bind-Value="StagedChanges.FullLengthScavRaids" />
                         </ConfigSettingRow>
-                        <ConfigSettingRow Label="Always have airdrops"
-                            Pending="@HasPendingChange(nameof(ModConfig.AlwaysHaveAirdrops))"
-                            Disabled="@IsInRaid"
-                            UndoPropertyName="@nameof(ModConfig.AlwaysHaveAirdrops)" OnUndo="Undo">
-                            <MudSwitch T="bool" Disabled="@IsInRaid" @bind-Value="StagedChanges.AlwaysHaveAirdrops" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                        <ConfigSettingRow Label="Always have airdrops" Disabled="@IsInRaid" ConfigPropertyName="@nameof(ModConfig.AlwaysHaveAirdrops)">
+                            <ConfigSettingSwitch Disabled="@IsInRaid" @bind-Value="StagedChanges.AlwaysHaveAirdrops" />
                         </ConfigSettingRow>
-                        <ConfigSettingRow Label="Bosses always spawn"
-                            Pending="@HasPendingChange(nameof(ModConfig.BossesAlwaysSpawn))"
-                            Disabled="@IsInRaid"
-                            UndoPropertyName="@nameof(ModConfig.BossesAlwaysSpawn)" OnUndo="Undo">
-                            <MudSwitch T="bool" Disabled="@IsInRaid" @bind-Value="StagedChanges.BossesAlwaysSpawn" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                        <ConfigSettingRow Label="Bosses always spawn" Disabled="@IsInRaid" ConfigPropertyName="@nameof(ModConfig.BossesAlwaysSpawn)">
+                            <ConfigSettingSwitch Disabled="@IsInRaid" @bind-Value="StagedChanges.BossesAlwaysSpawn" />
                         </ConfigSettingRow>
-                        <ConfigSettingRow Label="Always use summer season"
-                            Pending="@HasPendingChange(nameof(ModConfig.SeasonAlwaysSummer))"
-                            Disabled="@IsInRaid"
-                            UndoPropertyName="@nameof(ModConfig.SeasonAlwaysSummer)" OnUndo="Undo">
-                            <MudSwitch T="bool" Disabled="@IsInRaid" @bind-Value="StagedChanges.SeasonAlwaysSummer" @bind-Value:after="OnStagedValueChanged" Color="Color.Warning"></MudSwitch>
+                        <ConfigSettingRow Label="Always use summer season" Disabled="@IsInRaid" ConfigPropertyName="@nameof(ModConfig.SeasonAlwaysSummer)">
+                            <ConfigSettingSwitch Disabled="@IsInRaid" @bind-Value="StagedChanges.SeasonAlwaysSummer" />
                         </ConfigSettingRow>
                 </div>
             </fieldset>
 
             <div class="sic-savebar config-actions">
-                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled"
-                    Style="@(HasPendingChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!HasPendingChanges)"
-                    OnClick="ApplyStagedChanges">Apply Now</MudButton>
-                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled"
-                    Style="@(CanSaveToDisk ? "color: #0b0b0e !important;" : null)" Disabled="@(!CanSaveToDisk)"
-                    OnClick="SaveChangesToDisk">Save to Disk</MudButton>
-                <MudButton Class="config-action-button" ButtonType="ButtonType.Button" Color="Color.Warning" Variant="Variant.Filled"
-                    Style="@(HasPendingChanges ? "color: #0b0b0e !important;" : null)" Disabled="@(!HasPendingChanges)"
-                    OnClick="UndoAllStagedChanges">Undo All Changes</MudButton>
+                <ConfigActionButton Disabled="@(!HasPendingChanges)" OnClick="ApplyStagedChanges">Apply Now</ConfigActionButton>
+                <ConfigActionButton Disabled="@(!CanSaveToDisk)" OnClick="SaveChangesToDisk">Save to Disk</ConfigActionButton>
+                <ConfigActionButton Disabled="@(!HasPendingChanges)" OnClick="UndoAllStagedChanges">Undo All Changes</ConfigActionButton>
                 @if (StatusMessage is not null)
                 {
                     <span class="spt-muted config-action-status" role="status">@StatusMessage</span>
@@ -136,3 +92,4 @@
         </section>
     </div>
 </div>
+</CascadingValue>

@@ -1,6 +1,6 @@
 @using MudBlazor
 
-<div class="spt-row config-setting-row" style="@(Pending ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
+<div class="spt-row config-setting-row" style="@(IsPending ? "box-shadow: inset 3px 0 0 #38bdf8;" : null)">
     <span class="spt-row-label" style="@(Disabled ? "color: #6b7280 !important;" : null)">@Label</span>
     <div class="spt-row-controls config-setting-controls @(WideControls ? "config-setting-controls-wide" : null)" style="@(WideControls ? "width: min(100%, 340px);" : null)">
         @ChildContent
@@ -8,7 +8,7 @@
                        Color="Color.Info"
                        Size="Size.Small"
                        aria-label="@($"Undo {Label}")"
-                       Disabled="@(Disabled || !Pending)"
+                       Disabled="@(Disabled || !IsPending)"
                        OnClick="HandleUndo" />
     </div>
 </div>
@@ -18,22 +18,23 @@
     public string Label { get; set; } = string.Empty;
 
     [Parameter]
-    public bool Pending { get; set; }
-
-    [Parameter]
     public bool Disabled { get; set; }
 
     [Parameter]
     public bool WideControls { get; set; }
 
     [Parameter, EditorRequired]
-    public string UndoPropertyName { get; set; } = string.Empty;
+    public string ConfigPropertyName { get; set; } = string.Empty;
 
-    [Parameter]
-    public EventCallback<string> OnUndo { get; set; }
+    [CascadingParameter]
+    private ConfigPageBase? ConfigPage { get; set; }
 
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; } = default!;
 
-    private Task HandleUndo() => OnUndo.InvokeAsync(UndoPropertyName);
+    private ConfigPageBase GetConfigPage() => ConfigPage ?? throw new InvalidOperationException("ConfigSettingRow must be inside a ConfigPageBase cascading value.");
+
+    private bool IsPending => GetConfigPage().HasPendingChange(ConfigPropertyName);
+
+    private Task HandleUndo() => GetConfigPage().Undo(ConfigPropertyName);
 }

@@ -3,7 +3,7 @@ using DansDevTools.Routers;
 using DansDevTools.Utils.Config;
 using Microsoft.AspNetCore.Components;
 
-namespace DansDevTools.Server.Web.ConfigPages;
+namespace DansDevTools.Web.Common;
 
 public abstract class ConfigPageBase : ComponentBase
 {
@@ -19,20 +19,22 @@ public abstract class ConfigPageBase : ComponentBase
     protected bool HasPendingChanges => ConfigChangeTracker.HasStagedChanges;
     protected bool CanSaveToDisk => !HasPendingChanges && ConfigChangeTracker.HasAppliedChangesFromInitial;
 
-    protected bool HasPendingChange(string propertyName)
+    public bool HasPendingChange(string propertyName)
     {
         return ConfigChangeTracker.HasPendingChange(propertyName);
     }
 
-    protected void OnStagedValueChanged()
+    public Task OnStagedValueChanged()
     {
         StatusMessage = null;
+        return InvokeAsync(StateHasChanged);
     }
 
-    protected void Undo(string propertyName)
+    public Task Undo(string propertyName)
     {
         ConfigChangeTracker.Undo(propertyName);
         StatusMessage = null;
+        return InvokeAsync(StateHasChanged);
     }
 
     protected void UndoAllStagedChanges()

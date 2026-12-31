@@ -1,0 +1,31 @@
+@using MudBlazor
+
+<MudSwitch T="bool"
+           Disabled="@Disabled"
+           Value="@Value"
+           ValueChanged="HandleValueChanged"
+           Color="Color.Warning">
+</MudSwitch>
+
+@code {
+    [Parameter]
+    public bool Value { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> ValueChanged { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [CascadingParameter]
+    private ConfigPageBase? ConfigPage { get; set; }
+
+    private async Task HandleValueChanged(bool value)
+    {
+        Value = value;
+        await ValueChanged.InvokeAsync(value);
+
+        ConfigPageBase? page = ConfigPage ?? throw new InvalidOperationException("ConfigSettingSwitch must be inside a ConfigPageBase cascading value.");
+        await page.OnStagedValueChanged();
+    }
+}

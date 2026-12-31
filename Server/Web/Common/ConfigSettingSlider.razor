@@ -1,0 +1,43 @@
+@using MudBlazor
+
+<MudSlider T="int"
+           Min="@Min"
+           Max="@Max"
+           Step="@Step"
+           aria-label="@AriaLabel"
+           Value="@Value"
+           ValueChanged="HandleValueChanged"
+           Color="Color.Warning">
+</MudSlider>
+
+@code {
+    [Parameter]
+    public int Value { get; set; }
+
+    [Parameter]
+    public EventCallback<int> ValueChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public int Min { get; set; }
+
+    [Parameter, EditorRequired]
+    public int Max { get; set; }
+
+    [Parameter]
+    public int Step { get; set; } = 1;
+
+    [Parameter, EditorRequired]
+    public string AriaLabel { get; set; } = string.Empty;
+
+    [CascadingParameter]
+    private ConfigPageBase? ConfigPage { get; set; }
+
+    private async Task HandleValueChanged(int value)
+    {
+        Value = value;
+        await ValueChanged.InvokeAsync(value);
+
+        ConfigPageBase? page = ConfigPage ?? throw new InvalidOperationException("ConfigSettingSlider must be inside a ConfigPageBase cascading value.");
+        await page.OnStagedValueChanged();
+    }
+}

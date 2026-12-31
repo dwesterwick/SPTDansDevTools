@@ -1,0 +1,24 @@
+@using MudBlazor
+
+<MudButton Class="config-action-button"
+           ButtonType="ButtonType.Button"
+           Color="Color.Warning"
+           Variant="Variant.Filled"
+           Style="@(Disabled ? null : "color: #0b0b0e !important;")"
+           Disabled="@Disabled"
+           OnClick="HandleClick">
+    @ChildContent
+</MudButton>
+
+@code {
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public EventCallback OnClick { get; set; }
+
+    [Parameter, EditorRequired]
+    public RenderFragment ChildContent { get; set; } = default!;
+
+    private Task HandleClick() => OnClick.InvokeAsync();
+}
